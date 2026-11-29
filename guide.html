@@ -181,9 +181,38 @@
             color: var(--text-accent);
             border-bottom: 2px solid var(--text-accent);
          }
+
+         .back-to-top {
+            position: fixed;
+            right: 1.5rem;
+            bottom: 1.5rem;
+            background: var(--bg-tertiary);
+            color: var(--text-accent);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 0.45rem 0.8rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease, border-color 0.2s ease;
+         }
+
+         .back-to-top:visited {
+            color: var(--text-accent);
+         }
+
+         .back-to-top.visible {
+            opacity: 1;
+            pointer-events: auto;
+         }
+
+         .back-to-top:hover {
+            border-color: var(--text-accent);
+         }
       </style>
    </head>
-   <body>
+   <body id="top">
 	<!-- NAVIGATION BAR -->
       <nav class="nav-bar">
          <a href="index.html">Resources</a>
@@ -195,15 +224,14 @@
       <div class="toc">
          <h3>Table of Contents</h3>
          <ul>
-            <li><a href="#behavioral">Recruiter & Behavioral Round</a></li>
-            <li><a href="#leadership-principles">Leadership Principles</a></li>
-            <li><a href="#excel">Excel</a></li>
+            <li><a href="#behavioral">Recruiter and Behavioral Round</a></li>
+            <li><a href="#leadership-principles">The 16 Leadership Principles & Sample Questions</a></li>
             <li><a href="#python">Python</a></li>
             <li><a href="#sql">SQL</a></li>
             <li><a href="#data-warehouse">Data Warehouse</a></li>
             <li><a href="#power-bi">Power BI</a></li>
-            <li><a href="#product-sense">Product Sense & Case Studies</a></li>
-            <li><a href="#ab-testing">A/B Testing & Experimentation</a></li>
+            <li><a href="#product-sense">Product Sense and Case Studies</a></li>
+            <li><a href="#ab-testing">A/B Testing and Experimentation</a></li>
             <li><a href="#ml-tips">ML Tips</a></li>
          </ul>
       </div>
@@ -356,21 +384,9 @@
             </li>
          </ul>
       </div>
-      <p><em>Reference:</em> <a href="https://www.levels.fyi/blog/amazon-leadership-principles.html">Levels.fyi Amazon Leadership Principles Blog</a></p>
+      <p><em>Reference:</em> <a href="https://www.levels.fyi/blog/amazon-leadership-principles.html">Levels.fyi — Amazon Leadership Principles: Questions and Interview Tips</a></p>
 
       <hr>
-
-      <h2 id="excel">Excel</h2>
-      <p>Questions in this category test your ability to manipulate data and create visualizations using Excel.</p>
-      <ul class="two-column-list">
-         <li><strong>Lookup Functions:</strong> Explain the differences between VLOOKUP, HLOOKUP, and XLOOKUP.</li>
-         <li><strong>Pivot Tables:</strong> How comfortable are you with Pivot Tables? Can you walk through how you would create one?</li>
-         <li><strong>Daily Usage:</strong> What Excel functions do you use most frequently for data analysis?</li>
-         <li><strong>Data Cleaning:</strong> How would you clean a messy dataset in Excel?</li>
-         <li><strong>Advanced Tools:</strong> What is Power Query, and how would you use it in data analysis?</li>
-         <li><strong>Visualization:</strong> What visualization techniques do you use in Excel, and how do you choose the right chart type?</li>
-         <li><strong>Dashboards:</strong> How would you create an interactive dashboard in Excel?</li>
-      </ul>
 
       <h2 id="python">Python</h2>
       <p>Python interviews assess coding efficiency, library knowledge (Pandas/NumPy), and clean code practices.</p>
@@ -634,7 +650,8 @@
          <li>Practice explaining a real production failure or trade-off you've encountered, end-to-end, in plain language.</li>
          <li>Don't drop classical ML fundamentals from your prep just because LLM questions are trendy — they're both being tested.</li>
       </ul>
-<!-- Script to open external links in a new tab -->
+      <a href="#top" class="back-to-top" id="back-to-top" aria-label="Back to top">↑ Top</a>
+<!-- Script to open external links in a new tab and toggle back-to-top -->
       <script>
          document.querySelectorAll('a').forEach(link => {
             let href = link.getAttribute('href');
@@ -643,6 +660,11 @@
                link.setAttribute('rel', 'noopener noreferrer');
             }
          });
+
+         const backToTop = document.getElementById('back-to-top');
+         window.addEventListener('scroll', () => {
+            backToTop.classList.toggle('visible', window.scrollY > 300);
+         }, { passive: true });
       </script>
    </body>
 </html>
