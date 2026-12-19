@@ -1,587 +1,451 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Data & ML Resources</title>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><line x1='4' y1='5' x2='12' y2='3' stroke='%234fc3f7' stroke-width='1.6' stroke-linecap='round'/><line x1='4' y1='5' x2='12' y2='12' stroke='%234fc3f7' stroke-width='1.6' stroke-linecap='round'/><line x1='4' y1='12' x2='12' y2='3' stroke='%234fc3f7' stroke-width='1.6' stroke-linecap='round'/><line x1='4' y1='12' x2='12' y2='12' stroke='%234fc3f7' stroke-width='1.6' stroke-linecap='round'/><line x1='4' y1='12' x2='12' y2='21' stroke='%234fc3f7' stroke-width='1.6' stroke-linecap='round'/><line x1='4' y1='19' x2='12' y2='12' stroke='%234fc3f7' stroke-width='1.6' stroke-linecap='round'/><line x1='4' y1='19' x2='12' y2='21' stroke='%234fc3f7' stroke-width='1.6' stroke-linecap='round'/><line x1='12' y1='3' x2='20' y2='7' stroke='%234fc3f7' stroke-width='1.6' stroke-linecap='round'/><line x1='12' y1='12' x2='20' y2='7' stroke='%234fc3f7' stroke-width='1.6' stroke-linecap='round'/><line x1='12' y1='12' x2='20' y2='17' stroke='%234fc3f7' stroke-width='1.6' stroke-linecap='round'/><line x1='12' y1='21' x2='20' y2='17' stroke='%234fc3f7' stroke-width='1.6' stroke-linecap='round'/><circle cx='4' cy='5' r='2.5' fill='%234fc3f7'/><circle cx='4' cy='12' r='2.5' fill='%234fc3f7'/><circle cx='4' cy='19' r='2.5' fill='%234fc3f7'/><circle cx='12' cy='3' r='2.5' fill='%234fc3f7'/><circle cx='12' cy='12' r='2.5' fill='%234fc3f7'/><circle cx='12' cy='21' r='2.5' fill='%234fc3f7'/><circle cx='20' cy='7' r='2.5' fill='%234fc3f7'/><circle cx='20' cy='17' r='2.5' fill='%234fc3f7'/></svg>">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fbfbfc">
+  <title>Data &amp; ML Resources</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg-primary: #0a0a0a;
-            --bg-secondary: #1a1a1a;
-            --bg-tertiary: #242424;
-            --text-primary: #e5e5e5;
-            --text-secondary: #b0b0b0;
-            --text-accent: #4fc3f7;
-            --border-color: #333;
-            --link-color: #4fc3f7;
-            --link-visited: #81c784;
-            --code-bg: #2d2d2d;
-            --table-border: #444;
-        }
-
-        * {
-            box-sizing: border-box;
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            font-size: 16px;
-            font-weight: 400;
-            line-height: 1.6;
-            color: var(--text-primary);
-            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
-            background-attachment: fixed;
-            max-width: 950px;
-            margin: 0 auto;
-            padding: 2rem 1.5rem;
-            min-height: 100vh;
-        }
-
-        .toc {
-            background: var(--bg-tertiary);
-            padding: 1.5rem;
-            border-radius: 8px;
-            margin-bottom: 3rem;
-            border: 1px solid var(--border-color);
-        }
-
-        .toc h3 {
-            margin-top: 0;
-            font-size: 1.2rem;
-            color: var(--text-accent);
-        }
-
-        .toc ul {
-            columns: 2;
-            column-gap: 2rem;
-            list-style-type: none;
-            padding: 0;
-            margin: 0;
-        }
-
-        .toc li {
-            margin-bottom: 0.5rem;
-        }
-
-        .back-to-top {
-            position: fixed;
-            right: 1.5rem;
-            bottom: 1.5rem;
-            background: var(--bg-tertiary);
-            color: var(--text-accent);
-            border: 1px solid var(--border-color);
-            border-radius: 6px;
-            padding: 0.45rem 0.8rem;
-            font-size: 0.9rem;
-            font-weight: 600;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.2s ease, border-color 0.2s ease;
-        }
-
-        .back-to-top:visited {
-            color: var(--text-accent);
-        }
-
-        .back-to-top.visible {
-            opacity: 1;
-            pointer-events: auto;
-        }
-
-        .back-to-top:hover {
-            border-color: var(--text-accent);
-        }
-
-        h1,
-        h2,
-        h3,
-        h4,
-        h5,
-        h6 {
-            font-family: 'Inter', sans-serif;
-            font-weight: 600;
-            margin-top: 2.5rem;
-            margin-bottom: 1rem;
-            color: var(--text-primary);
-            letter-spacing: -0.02em;
-        }
-
-        h1 {
-            font-size: 2.2rem;
-            font-weight: 700;
-            text-align: center;
-            margin-bottom: 2rem;
-        }
-
-        h2 {
-            font-size: 1.8rem;
-            border-bottom: 2px solid var(--border-color);
-            padding-bottom: 0.5rem;
-            padding-top: 1rem;
-        }
-
-        h3 {
-            font-size: 1.4rem;
-            color: var(--text-accent);
-            margin-top: 2rem;
-        }
-
-        h4 {
-            font-size: 1.1rem;
-            color: #fff;
-            margin-top: 1.5rem;
-        }
-
-        hr {
-            border: none;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, var(--border-color), transparent);
-            margin: 2.5rem 0;
-        }
-
-        a {
-            color: var(--link-color);
-            text-decoration: none;
-            font-weight: 500;
-            transition: all 0.2s ease;
-            border-bottom: 1px solid transparent;
-            word-break: break-word;
-        }
-
-        a:hover {
-            color: var(--text-accent);
-            border-bottom-color: var(--link-color);
-            text-shadow: 0 0 8px rgba(79, 195, 247, 0.3);
-        }
-
-        a:visited {
-            color: var(--link-visited);
-        }
-
-        p,
-        li {
-            margin-bottom: 0.75rem;
-            color: var(--text-primary);
-        }
-
-        ol,
-        ul {
-            padding-left: 1.8rem;
-            margin-bottom: 1.5rem;
-        }
-
-        ol li::marker,
-        ul li::marker {
-            color: var(--text-secondary);
-        }
-
-        .two-column-list {
-            columns: 2;
-            column-gap: 3rem;
-        }
-
-        .two-column-list li {
-            break-inside: avoid-column;
-        }
-
-        .three-column-list {
-            columns: 3;
-            column-gap: 2rem;
-        }
-
-        .three-column-list li {
-            break-inside: avoid-column;
-        }
-
-        pre,
-        code {
-            font-family: 'Fira Code', 'Consolas', 'Monaco', monospace;
-            font-size: 0.9em;
-            background: var(--code-bg);
-            padding: 0.2rem 0.4rem;
-            border-radius: 6px;
-            border: 1px solid var(--border-color);
-        }
-
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-
-        ::-webkit-scrollbar-track {
-            background: var(--bg-secondary);
-        }
-
-        ::-webkit-scrollbar-thumb {
-            background: var(--border-color);
-            border-radius: 4px;
-        }
-
-        ::-webkit-scrollbar-thumb:hover {
-            background: var(--link-color);
-        }
-
-        @media (max-width: 768px) {
-            body {
-                padding: 1.5rem 1rem;
-            }
-
-            h1 {
-                font-size: 1.8rem;
-            }
-
-            h2 {
-                font-size: 1.5rem;
-            }
-
-            h3 {
-                font-size: 1.2rem;
-            }
-
-            .two-column-list,
-            .three-column-list,
-            .toc ul {
-                columns: 1;
-            }
-        }
-
-
-        .nav-bar {
-            background: var(--bg-tertiary);
-            padding: 1rem;
-            border-radius: 8px;
-            margin-bottom: 2rem;
-            border: 1px solid var(--border-color);
-            display: flex;
-            gap: 2rem;
-            justify-content: center;
-        }
-
-        .nav-bar a {
-            font-size: 1.1rem;
-            font-weight: 600;
-            color: var(--text-primary);
-        }
-
-        .nav-bar a.active {
-            color: var(--text-accent);
-            border-bottom: 2px solid var(--text-accent);
-        }
-    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Cal+Sans&family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>(function(){try{var t=localStorage.getItem("lg-theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);document.documentElement.style.colorScheme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",t==="dark"?"#08090a":"#fbfbfc");if(sessionStorage.getItem("lg-entered"))document.documentElement.setAttribute("data-entered","")}catch(e){}})()</script>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .theme-sun { display: block; }
+    .theme-moon { display: none; }
+    [data-theme='dark'] .theme-sun { display: none; }
+    [data-theme='dark'] .theme-moon { display: block; }
+  </style>
 </head>
-
 <body id="top">
-    <!-- NAVIGATION BAR -->
-    <nav class="nav-bar">
-        <a href="index.html" class="active">Resources</a>
-        <a href="guide.html">Interview Guide</a>
-    </nav>
-    <h1>Ultimate Data & ML Resources</h1>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="column site-header-inner">
+      <a href="index.html" class="brand-link">
+        <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" width="18" height="18" aria-hidden="true">
+  <line x1="4" y1="5" x2="12" y2="3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.65"/>
+  <line x1="4" y1="5" x2="12" y2="12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.65"/>
+  <line x1="4" y1="12" x2="12" y2="3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.65"/>
+  <line x1="4" y1="12" x2="12" y2="12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.65"/>
+  <line x1="4" y1="12" x2="12" y2="21" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.65"/>
+  <line x1="4" y1="19" x2="12" y2="12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.65"/>
+  <line x1="4" y1="19" x2="12" y2="21" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.65"/>
+  <line x1="12" y1="3" x2="20" y2="7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.65"/>
+  <line x1="12" y1="12" x2="20" y2="7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.65"/>
+  <line x1="12" y1="12" x2="20" y2="17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.65"/>
+  <line x1="12" y1="21" x2="20" y2="17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.65"/>
+  <circle cx="4" cy="5" r="2.2" fill="currentColor"/>
+  <circle cx="4" cy="12" r="2.2" fill="currentColor"/>
+  <circle cx="4" cy="19" r="2.2" fill="currentColor"/>
+  <circle cx="12" cy="3" r="2.2" fill="currentColor"/>
+  <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
+  <circle cx="12" cy="21" r="2.2" fill="currentColor"/>
+  <circle cx="20" cy="7" r="2.2" fill="currentColor"/>
+  <circle cx="20" cy="17" r="2.2" fill="currentColor"/>
+</svg></span>
+        <span class="brand-title">Data &amp; ML Resources</span>
+      </a>
 
-    <!-- Table of Contents -->
-    <div class="toc">
-        <h3>Table of Contents</h3>
-        <ul>
-            <li><a href="#roadmaps">Roadmaps</a></li>
-            <li><a href="#books">Books</a></li>
-            <li><a href="#youtube">YouTube Channels & Playlists</a></li>
-            <li><a href="#papers">Research Papers</a></li>
-            <li><a href="#cheatsheets">Cheat Sheets & Notes</a></li>
-            <li><a href="#courses">Courses & Platforms</a></li>
-            <li><a href="#sql-practice">SQL & Coding Practice</a></li>
-            <li><a href="#tools">Interactive Tools & Visualizers</a></li>
-            <li><a href="#blogs">Tech Blogs</a></li>
-            <li><a href="#career">Career & Interview Prep</a></li>
-            <li><a href="#jobs">Job Boards</a></li>
-        </ul>
+      <nav class="dock" aria-label="Primary" data-glass-dock>
+        <span class="dock-highlight" data-dock-highlight aria-hidden="true"></span>
+        <a href="index.html" class="dock-item active" data-dock-item aria-current="page">Resources</a>
+        <a href="guide.html" class="dock-item" data-dock-item>Interview Guide</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="glass-btn glass-btn--icon press" data-glass-host data-glass-material="clear" data-theme-toggle aria-label="Toggle color theme" title="Toggle theme">
+  <svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+  <svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+</button>
+      </div>
     </div>
+  </header>
 
-    <div id="resources-content">
-        <section class="resource-section">
-            <h2 id="roadmaps">Roadmaps</h2>
-            <ol class="two-column-list">
-                <li><a href="https://rentry.org/machine-learning-roadmap">Machine Learning Roadmap (Rentry)</a></li>
-                <li><a href="https://roadmap.sh/roadmaps">Developer & Data Roadmaps (Roadmap.sh)</a></li>
-                <li><a href="https://codebasics.io/resources?search=&categories%5B%5D=7">Data & AI Learning Resources (Codebasics)</a></li>
-                <li><a href="https://codebasics.io/challenges/resume-project-challenge">Resume Project Challenge (Codebasics)</a></li>
+  <!-- Hero Stage -->
+  <section class="relative">
+    <div class="column hero-stage">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <h1 class="hero-title enter" style="--d: 0.08s">Ultimate Data &amp; ML Resources</h1>
+
+        <div class="hero-controls enter" style="--d: 0.16s">
+          <div class="search-row">
+            <div class="glass-search-wrap" data-glass-host data-glass-material="clear" data-glass-swell="false" data-glass-pull="false">
+              <svg class="glass-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input id="resource-search" class="glass-search-input" type="search" placeholder="Search..." aria-label="Filter resources" autocomplete="off">
+              <span class="search-kbd" id="search-kbd" aria-hidden="true">/</span>
+              <button type="button" id="search-clear" class="search-clear" aria-label="Clear search">&times;</button>
+            </div>
+            <a href="guide.html" class="glass-btn glass-btn--lg glass-btn--tinted press" data-glass-host data-glass-material="tinted">
+              Interview Guide
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filter Band -->
+  <section class="frame-section">
+    <div class="column filter-band">
+      <span class="rivet rivet-tl" aria-hidden="true"></span>
+      <span class="rivet rivet-tr" aria-hidden="true"></span>
+      <div class="segmented" role="group" aria-label="Filter resource category" data-segmented>
+        <span class="segmented-lens" data-segmented-lens aria-hidden="true"></span>
+        <button type="button" class="segmented-item" data-segmented-item data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="segmented-item" data-segmented-item data-filter="reading" aria-pressed="false">Roadmaps &amp; Books</button>
+        <button type="button" class="segmented-item" data-segmented-item data-filter="courses" aria-pressed="false">Courses &amp; Video</button>
+        <button type="button" class="segmented-item" data-segmented-item data-filter="research" aria-pressed="false">Papers &amp; Blogs</button>
+        <button type="button" class="segmented-item" data-segmented-item data-filter="practice" aria-pressed="false">SQL &amp; Tools</button>
+        <button type="button" class="segmented-item" data-segmented-item data-filter="career" aria-pressed="false">Career &amp; Jobs</button>
+      </div>
+      <span class="filter-meta" id="filter-status">311</span>
+    </div>
+  </section>
+
+  <!-- Main Docs Shell -->
+  <section class="frame-section">
+    <div class="column">
+      <span class="rivet rivet-tl" aria-hidden="true"></span>
+      <span class="rivet rivet-tr" aria-hidden="true"></span>
+
+      <nav class="mobile-toc" aria-label="Jump to section">
+        <a href="#roadmaps" class="mobile-toc-pill">Roadmaps</a>
+        <a href="#books" class="mobile-toc-pill">Books</a>
+        <a href="#youtube" class="mobile-toc-pill">YouTube Channels & Playlists</a>
+        <a href="#papers" class="mobile-toc-pill">Research Papers</a>
+        <a href="#cheatsheets" class="mobile-toc-pill">Cheat Sheets & Notes</a>
+        <a href="#courses" class="mobile-toc-pill">Courses & Platforms</a>
+        <a href="#sql-practice" class="mobile-toc-pill">SQL & Coding Practice</a>
+        <a href="#tools" class="mobile-toc-pill">Interactive Tools & Visualizers</a>
+        <a href="#blogs" class="mobile-toc-pill">Tech Blogs</a>
+        <a href="#career" class="mobile-toc-pill">Career & Interview Prep</a>
+        <a href="#jobs" class="mobile-toc-pill">Job Boards</a>
+      </nav>
+
+      <div class="docs-shell">
+        <aside class="docs-sidebar" aria-label="Table of contents">
+          <p class="sidebar-group-title">Sections</p>
+          <nav class="sidebar-nav">
+          <a href="#roadmaps" class="sidebar-link" data-spy-link="roadmaps"><span>Roadmaps</span><span class="sidebar-count">4</span></a>
+          <a href="#books" class="sidebar-link" data-spy-link="books"><span>Books</span><span class="sidebar-count">53</span></a>
+          <a href="#youtube" class="sidebar-link" data-spy-link="youtube"><span>YouTube Channels & Playlists</span><span class="sidebar-count">62</span></a>
+          <a href="#papers" class="sidebar-link" data-spy-link="papers"><span>Research Papers</span><span class="sidebar-count">12</span></a>
+          <a href="#cheatsheets" class="sidebar-link" data-spy-link="cheatsheets"><span>Cheat Sheets & Notes</span><span class="sidebar-count">18</span></a>
+          <a href="#courses" class="sidebar-link" data-spy-link="courses"><span>Courses & Platforms</span><span class="sidebar-count">24</span></a>
+          <a href="#sql-practice" class="sidebar-link" data-spy-link="sql-practice"><span>SQL & Coding Practice</span><span class="sidebar-count">33</span></a>
+          <a href="#tools" class="sidebar-link" data-spy-link="tools"><span>Interactive Tools & Visualizers</span><span class="sidebar-count">29</span></a>
+          <a href="#blogs" class="sidebar-link" data-spy-link="blogs"><span>Tech Blogs</span><span class="sidebar-count">22</span></a>
+          <a href="#career" class="sidebar-link" data-spy-link="career"><span>Career & Interview Prep</span><span class="sidebar-count">17</span></a>
+          <a href="#jobs" class="sidebar-link" data-spy-link="jobs"><span>Job Boards</span><span class="sidebar-count">37</span></a>
+          </nav>
+
+          <div class="sidebar-companion">
+            <a href="guide.html" class="companion-card press">
+              <span class="companion-title">Interview Guide →</span>
+            </a>
+          </div>
+        </aside>
+
+        <main class="docs-main" id="resources-content">
+          <div class="empty-state" id="empty-state">
+            <p><strong>No matches.</strong></p>
+          </div>
+          <section class="resource-section" data-section-id="roadmaps" data-group="reading">
+
+            <div class="section-header"><h2 id="roadmaps">Roadmaps</h2><span class="section-count">4</span></div>
+            <ol class="link-grid-list two-column-list">
+                <li><a href="https://rentry.org/machine-learning-roadmap"><span class="link-index">01</span><span class="link-label">Machine Learning Roadmap (Rentry)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://roadmap.sh/roadmaps"><span class="link-index">02</span><span class="link-label">Developer & Data Roadmaps (Roadmap.sh)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://codebasics.io/resources?search=&categories%5B%5D=7"><span class="link-index">03</span><span class="link-label">Data & AI Learning Resources (Codebasics)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://codebasics.io/challenges/resume-project-challenge"><span class="link-index">04</span><span class="link-label">Resume Project Challenge (Codebasics)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
             </ol>
-        </section>
+        
+</section>
 
-        <section class="resource-section">
-            <h2 id="books">Books</h2>
+        <section class="resource-section" data-section-id="books" data-group="reading">
+
+            <div class="section-header"><h2 id="books">Books</h2><span class="section-count">53</span></div>
             <h3>Data Science & Python</h3>
-            <ol class="two-column-list">
-                <li><a href="https://wesmckinney.com/book/">Python for Data Analysis, 3rd Ed. — Wes McKinney (Web Book)</a></li>
-                <li><a href="https://mega.nz/file/l3MyzBwA#PbmKLJ30OQOv6jwyIpEE0l6TOjQCSzFBz_9rYxSwnQo">Python for Data Analysis — Wes McKinney (PDF)</a></li>
-                <li><a href="https://mega.nz/file/h3VyFL5Q#bmFT3MKfJC3VdhfwVjQIPWcLHVPEPt8nIx3KzvcFEvM">Python Crash Course — Eric Matthes (PDF)</a></li>
-                <li><a href="https://mega.nz/file/Zm0xnQBD#A1DE6yNMdv-dHewLnIp8-sTLBOoB3x5jbd6Ck4K3Wyw">Real World Python — Lee Vaughan (PDF)</a></li>
-                <li><a href="https://mega.nz/file/NnNngRKZ#sFEp-qPWowzi-YDZMPJrG9lAUB1yAzCtnAZgcTBJ1WY">Python for Science & Engineering — Hans-Petter Halvorsen (PDF)</a></li>
-                <li><a href="https://mega.nz/file/82VSFbCT#D2A_tA4JOQLV6UBtzLsd9kEaSdTK9GA77VK3eJeWjmM">Learn Pandas — Stack Overflow Contributors (PDF)</a></li>
-                <li><a href="https://mega.nz/file/0nUCyDSI#1tnHQ5qBpOVm0tCYRYUy6BkulpprXe4VTFWScgqmMdI">NumPy Reference (PDF)</a></li>
-                <li><a href="https://mega.nz/file/56czDQwA#CrPA1owUZR_vDpwyPCWshIHyLwXv8eipvNKQgJ3HoqU">R for Data Science — Hadley Wickham (PDF)</a></li>
-                <li><a href="https://stat545.com/">STAT 545: Data Wrangling & Analysis with R (Web Book)</a></li>
+            <ol class="link-grid-list two-column-list">
+                <li><a href="https://wesmckinney.com/book/"><span class="link-index">01</span><span class="link-label">Python for Data Analysis, 3rd Ed. — Wes McKinney (Web Book)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://mega.nz/file/l3MyzBwA#PbmKLJ30OQOv6jwyIpEE0l6TOjQCSzFBz_9rYxSwnQo"><span class="link-index">02</span><span class="link-label">Python for Data Analysis — Wes McKinney (PDF)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://mega.nz/file/h3VyFL5Q#bmFT3MKfJC3VdhfwVjQIPWcLHVPEPt8nIx3KzvcFEvM"><span class="link-index">03</span><span class="link-label">Python Crash Course — Eric Matthes (PDF)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://mega.nz/file/Zm0xnQBD#A1DE6yNMdv-dHewLnIp8-sTLBOoB3x5jbd6Ck4K3Wyw"><span class="link-index">04</span><span class="link-label">Real World Python — Lee Vaughan (PDF)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://mega.nz/file/NnNngRKZ#sFEp-qPWowzi-YDZMPJrG9lAUB1yAzCtnAZgcTBJ1WY"><span class="link-index">05</span><span class="link-label">Python for Science & Engineering — Hans-Petter Halvorsen (PDF)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://mega.nz/file/82VSFbCT#D2A_tA4JOQLV6UBtzLsd9kEaSdTK9GA77VK3eJeWjmM"><span class="link-index">06</span><span class="link-label">Learn Pandas — Stack Overflow Contributors (PDF)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://mega.nz/file/0nUCyDSI#1tnHQ5qBpOVm0tCYRYUy6BkulpprXe4VTFWScgqmMdI"><span class="link-index">07</span><span class="link-label">NumPy Reference (PDF)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://mega.nz/file/56czDQwA#CrPA1owUZR_vDpwyPCWshIHyLwXv8eipvNKQgJ3HoqU"><span class="link-index">08</span><span class="link-label">R for Data Science — Hadley Wickham (PDF)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://stat545.com/"><span class="link-index">09</span><span class="link-label">STAT 545: Data Wrangling & Analysis with R (Web Book)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
             </ol>
 
             <h3>Machine Learning</h3>
-            <ol class="two-column-list">
-                <li><a href="https://github.com/ageron/handson-ml3">Hands-On Machine Learning with Scikit-Learn, Keras & TensorFlow (GitHub)</a></li>
-                <li><a href="https://mega.nz/file/968wnZDA#9m9rsr2xZwB5sfH5RuyjY0yzObjMJsWLFl96w5RO8D4">The 100-Page Machine Learning Book — Andriy Burkov (PDF)</a></li>
-                <li><a href="https://mega.nz/file/FuUjDISZ#hKvG3PgTDDirpEqsFitAoru5dpkA7RGI7NSLkCZi8Lc">Machine Learning Yearning — Andrew Ng (PDF)</a></li>
-                <li><a href="https://mega.nz/file/NytEWBbS#FcpIelwguHyDyfeG0Na4TgfOQNppSZOuG0XfjFXFV-c">CS229 Lecture Notes — Andrew Ng (PDF)</a></li>
-                <li><a href="https://mega.nz/file/Z2kEQLgS#1D2X1op73mAW2gxTZwFLC0EaOaE16R4-x6K0EHpmjEw">CS229 Lecture Notes: Supervised Learning (Excerpt) — Andrew Ng (PDF)</a></li>
-                <li><a href="https://mega.nz/file/kiUlWRQJ#VuR8jEMPYJKDdvOokYaxjGWuVEFt5PRmSilISiinMdk">ML for Everyone (PDF)</a></li>
-                <li><a href="https://mega.nz/file/U3tBSCRA#OZo88YfUcKvMiusanDJIMjZuxnJrqZvlco9xOc1bvG8">Building Machine Learning Systems with Python (PDF)</a></li>
-                <li><a href="https://www.microsoft.com/en-us/research/wp-content/uploads/2006/01/Bishop-Pattern-Recognition-and-Machine-Learning-2006.pdf">Pattern Recognition & Machine Learning — Christopher Bishop (PDF)</a></li>
-                <li><a href="https://www.cs.huji.ac.il/~shais/UnderstandingMachineLearning/">Understanding Machine Learning: From Theory to Algorithms (Book Site)</a></li>
-                <li><a href="https://aima.cs.berkeley.edu/">Artificial Intelligence: A Modern Approach, 4th Ed. (Book Site)</a></li>
-                <li><a href="https://mega.nz/file/sqURAIDT#j4jCl8rVqYwI5tFphGBy_vbGGAm3rY2hTw-u9pl-64Y">Artificial Intelligence: A Modern Approach — Overview & Front Matter (PDF)</a></li>
+            <ol class="link-grid-list two-column-list">
+                <li><a href="https://github.com/ageron/handson-ml3"><span class="link-index">01</span><span class="link-label">Hands-On Machine Learning with Scikit-Learn, Keras & TensorFlow (GitHub)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://mega.nz/file/968wnZDA#9m9rsr2xZwB5sfH5RuyjY0yzObjMJsWLFl96w5RO8D4"><span class="link-index">02</span><span class="link-label">The 100-Page Machine Learning Book — Andriy Burkov (PDF)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://mega.nz/file/FuUjDISZ#hKvG3PgTDDirpEqsFitAoru5dpkA7RGI7NSLkCZi8Lc"><span class="link-index">03</span><span class="link-label">Machine Learning Yearning — Andrew Ng (PDF)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://mega.nz/file/NytEWBbS#FcpIelwguHyDyfeG0Na4TgfOQNppSZOuG0XfjFXFV-c"><span class="link-index">04</span><span class="link-label">CS229 Lecture Notes — Andrew Ng (PDF)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://mega.nz/file/Z2kEQLgS#1D2X1op73mAW2gxTZwFLC0EaOaE16R4-x6K0EHpmjEw"><span class="link-index">05</span><span class="link-label">CS229 Lecture Notes: Supervised Learning (Excerpt) — Andrew Ng (PDF)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://mega.nz/file/kiUlWRQJ#VuR8jEMPYJKDdvOokYaxjGWuVEFt5PRmSilISiinMdk"><span class="link-index">06</span><span class="link-label">ML for Everyone (PDF)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://mega.nz/file/U3tBSCRA#OZo88YfUcKvMiusanDJIMjZuxnJrqZvlco9xOc1bvG8"><span class="link-index">07</span><span class="link-label">Building Machine Learning Systems with Python (PDF)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://www.microsoft.com/en-us/research/wp-content/uploads/2006/01/Bishop-Pattern-Recognition-and-Machine-Learning-2006.pdf"><span class="link-index">08</span><span class="link-label">Pattern Recognition & Machine Learning — Christopher Bishop (PDF)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://www.cs.huji.ac.il/~shais/UnderstandingMachineLearning/"><span class="link-index">09</span><span class="link-label">Understanding Machine Learning: From Theory to Algorithms (Book Site)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://aima.cs.berkeley.edu/"><span class="link-index">10</span><span class="link-label">Artificial Intelligence: A Modern Approach, 4th Ed. (Book Site)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://mega.nz/file/sqURAIDT#j4jCl8rVqYwI5tFphGBy_vbGGAm3rY2hTw-u9pl-64Y"><span class="link-index">11</span><span class="link-label">Artificial Intelligence: A Modern Approach — Overview & Front Matter (PDF)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
             </ol>
 
             <h3>Deep Learning & GenAI</h3>
-            <ol class="two-column-list">
-                <li><a href="https://mega.nz/file/YnsWDCAA#-EN-42EQmndjyQcvZdywnGUFxUFhed0APsIPYBke7bw">Deep Learning — Ian Goodfellow (PDF)</a></li>
-                <li><a href="https://neuralnetworksanddeeplearning.com/">Neural Networks and Deep Learning — Michael Nielsen (Web Book)</a></li>
-                <li><a href="https://www.amazon.in/Programming-PyTorch-Deep-Learning-Pointer/dp/1492045357">Programming PyTorch for Deep Learning — Ian Pointer (Amazon)</a></li>
-                <li><a href="https://mega.nz/file/Rn8GBA5K#FK2s54teci42FhJCnqKhJk4JWbjl9TTSQHWVDcHrUtw">Computer Vision with Python — Jan Erik Solem (PDF)</a></li>
-                <li><a href="https://mega.nz/file/0qNAHKTJ#8ib1ghbQPbOXg3bzHbwyjW0fk5kn-hNMPBTqeYvng0c">Prompt Engineering for Generative AI — James Phoenix (PDF)</a></li>
-                <li><a href="https://mega.nz/file/IyUUXJpb#5dyyUX1Id2MRq-8zW_dqOABOKqiXLsY1rRs2xb9wB8s">Prompt Engineering for LLMs — John Berryman (PDF)</a></li>
+            <ol class="link-grid-list two-column-list">
+                <li><a href="https://mega.nz/file/YnsWDCAA#-EN-42EQmndjyQcvZdywnGUFxUFhed0APsIPYBke7bw"><span class="link-index">01</span><span class="link-label">Deep Learning — Ian Goodfellow (PDF)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://neuralnetworksanddeeplearning.com/"><span class="link-index">02</span><span class="link-label">Neural Networks and Deep Learning — Michael Nielsen (Web Book)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://www.amazon.in/Programming-PyTorch-Deep-Learning-Pointer/dp/1492045357"><span class="link-index">03</span><span class="link-label">Programming PyTorch for Deep Learning — Ian Pointer (Amazon)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://mega.nz/file/Rn8GBA5K#FK2s54teci42FhJCnqKhJk4JWbjl9TTSQHWVDcHrUtw"><span class="link-index">04</span><span class="link-label">Computer Vision with Python — Jan Erik Solem (PDF)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://mega.nz/file/0qNAHKTJ#8ib1ghbQPbOXg3bzHbwyjW0fk5kn-hNMPBTqeYvng0c"><span class="link-index">05</span><span class="link-label">Prompt Engineering for Generative AI — James Phoenix (PDF)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://mega.nz/file/IyUUXJpb#5dyyUX1Id2MRq-8zW_dqOABOKqiXLsY1rRs2xb9wB8s"><span class="link-index">06</span><span class="link-label">Prompt Engineering for LLMs — John Berryman (PDF)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
             </ol>
 
             <h3>Math & Statistics</h3>
-            <ol class="two-column-list">
-                <li><a href="https://mml-book.github.io/book/mml-book.pdf">Mathematics for Machine Learning (Official PDF)</a></li>
-                <li><a href="https://mega.nz/file/4iEDUQzB#gJPacV67Ro0jvZyBKl7lKRgZXx-YCBsp3C0D0BQxINA">Mathematics for Machine Learning — Marc Peter Deisenroth (PDF)</a></li>
-                <li><a href="https://www.statlearning.com/">An Introduction to Statistical Learning (Book Site)</a></li>
-                <li><a href="https://mega.nz/file/NutkURRa#X3smQJBXeBLzpntGpEmRDnYmePEhJwUnwLA3EHIsTPo">An Introduction to Statistical Learning with Applications in Python (PDF)</a></li>
-                <li><a href="https://mega.nz/file/Vu0BTYjC#jx3nTf8Np_scK8zRbA7G8YSH9DQBLnniX5iJgkuANd8">Regression and Other Stories (PDF)</a></li>
-                <li><a href="https://mega.nz/file/RiEmhTaY#-nNPpSqkkl2XIhL2gQnBC-Pj-7gMnyZ2J0dL65qwPvw">Trustworthy Online Controlled Experiments: A Practical Guide to A/B Testing (PDF)</a></li>
-                <li><a href="https://mega.nz/file/hjs3nCTZ#ikLOA-1L0AOY1kIjmk5fAlHBbWQS4v_izk4RNbUHr7k">Think Stats: Probability & Statistics for Programmers (PDF)</a></li>
-                <li><a href="https://mega.nz/file/I7tVkCIL#SXN1y_sZD156W3OPPeFUHGFqZVy91QKMBkz85Gkic6I">Statistics for Data Science: 50 Key Concepts (PDF)</a></li>
-                <li><a href="https://mega.nz/file/IuF2iYwA#qEyB8a0wkWsFcZ6JpzyAUbha8bYpDJCAzH9oK-qzDWU">Probability & Statistics in Engineering (PDF)</a></li>
-                <li><a href="https://www.amazon.in/Probability-Statistics-Engineering-William-Hines/dp/8126516461">Probability and Statistics in Engineering — William Hines (Amazon)</a></li>
-                <li><a href="https://mega.nz/file/Z3dUDQJY#aTGJ-fcyIuz7aNuCOG5cjo7VPG8aGhcV-k2pjlHROIk">Calculus: Early Transcendentals — James Stewart (PDF)</a></li>
-                <li><a href="https://mega.nz/file/5iswjCDD#aogdsAstN_JWpAru_0wdcEjWTNZW7PK4QovgeyQ36DU">Introduction to Linear Algebra — Gilbert Strang (PDF)</a></li>
-                <li><a href="https://mega.nz/file/B70ylDAS#sKo1xXCORcr_ICHI9glWoaUPTBL-jb5owQwGLqcm5kM">Linear Algebra — David C. Lay (PDF)</a></li>
-                <li><a href="https://mega.nz/file/s6kilJCA#cicMLZYaKHNRcBS0kjh2bIW5AHVFumm8_lZt20bUrrc">Linear Algebra — Paul Dawkins (PDF)</a></li>
-                <li><a href="https://mega.nz/file/179GFK7S#S9T6Qk7ze914oF6t_H3sfp2vthWPxLyV2-yZFjbIzIg">Linear Algebra — Peter J. Cameron (PDF)</a></li>
-                <li><a href="https://mega.nz/file/FjdgjQSQ#J5EmS0g1RImANdEALLCyZRcYRFws2BwZdIBNb6h-BF4">Linear Algebra Done Wrong — Sergei Treil (PDF)</a></li>
-                <li><a href="https://mega.nz/file/suNUAQDQ#uf8SExlzuugbAvB_QHOvaDIfR1O8LwoCxtngLbtlGm0">Play With Graphs — Amit M. Agarwal (PDF)</a></li>
-                <li><a href="https://teachmint.storage.googleapis.com/public/institute/members/fe8e57c9-6ca2-4ff0-93ee-a186b6fb3f5a.pdf">Play With Graphs (External PDF)</a></li>
-                <li><a href="https://gamemath.com/">3D Math Primer for Graphics and Game Development (Web Book)</a></li>
+            <ol class="link-grid-list two-column-list">
+                <li><a href="https://mml-book.github.io/book/mml-book.pdf"><span class="link-index">01</span><span class="link-label">Mathematics for Machine Learning (Official PDF)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://mega.nz/file/4iEDUQzB#gJPacV67Ro0jvZyBKl7lKRgZXx-YCBsp3C0D0BQxINA"><span class="link-index">02</span><span class="link-label">Mathematics for Machine Learning — Marc Peter Deisenroth (PDF)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://www.statlearning.com/"><span class="link-index">03</span><span class="link-label">An Introduction to Statistical Learning (Book Site)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://mega.nz/file/NutkURRa#X3smQJBXeBLzpntGpEmRDnYmePEhJwUnwLA3EHIsTPo"><span class="link-index">04</span><span class="link-label">An Introduction to Statistical Learning with Applications in Python (PDF)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://mega.nz/file/Vu0BTYjC#jx3nTf8Np_scK8zRbA7G8YSH9DQBLnniX5iJgkuANd8"><span class="link-index">05</span><span class="link-label">Regression and Other Stories (PDF)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://mega.nz/file/RiEmhTaY#-nNPpSqkkl2XIhL2gQnBC-Pj-7gMnyZ2J0dL65qwPvw"><span class="link-index">06</span><span class="link-label">Trustworthy Online Controlled Experiments: A Practical Guide to A/B Testing (PDF)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://mega.nz/file/hjs3nCTZ#ikLOA-1L0AOY1kIjmk5fAlHBbWQS4v_izk4RNbUHr7k"><span class="link-index">07</span><span class="link-label">Think Stats: Probability & Statistics for Programmers (PDF)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://mega.nz/file/I7tVkCIL#SXN1y_sZD156W3OPPeFUHGFqZVy91QKMBkz85Gkic6I"><span class="link-index">08</span><span class="link-label">Statistics for Data Science: 50 Key Concepts (PDF)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://mega.nz/file/IuF2iYwA#qEyB8a0wkWsFcZ6JpzyAUbha8bYpDJCAzH9oK-qzDWU"><span class="link-index">09</span><span class="link-label">Probability & Statistics in Engineering (PDF)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://www.amazon.in/Probability-Statistics-Engineering-William-Hines/dp/8126516461"><span class="link-index">10</span><span class="link-label">Probability and Statistics in Engineering — William Hines (Amazon)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://mega.nz/file/Z3dUDQJY#aTGJ-fcyIuz7aNuCOG5cjo7VPG8aGhcV-k2pjlHROIk"><span class="link-index">11</span><span class="link-label">Calculus: Early Transcendentals — James Stewart (PDF)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://mega.nz/file/5iswjCDD#aogdsAstN_JWpAru_0wdcEjWTNZW7PK4QovgeyQ36DU"><span class="link-index">12</span><span class="link-label">Introduction to Linear Algebra — Gilbert Strang (PDF)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://mega.nz/file/B70ylDAS#sKo1xXCORcr_ICHI9glWoaUPTBL-jb5owQwGLqcm5kM"><span class="link-index">13</span><span class="link-label">Linear Algebra — David C. Lay (PDF)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://mega.nz/file/s6kilJCA#cicMLZYaKHNRcBS0kjh2bIW5AHVFumm8_lZt20bUrrc"><span class="link-index">14</span><span class="link-label">Linear Algebra — Paul Dawkins (PDF)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://mega.nz/file/179GFK7S#S9T6Qk7ze914oF6t_H3sfp2vthWPxLyV2-yZFjbIzIg"><span class="link-index">15</span><span class="link-label">Linear Algebra — Peter J. Cameron (PDF)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://mega.nz/file/FjdgjQSQ#J5EmS0g1RImANdEALLCyZRcYRFws2BwZdIBNb6h-BF4"><span class="link-index">16</span><span class="link-label">Linear Algebra Done Wrong — Sergei Treil (PDF)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://mega.nz/file/suNUAQDQ#uf8SExlzuugbAvB_QHOvaDIfR1O8LwoCxtngLbtlGm0"><span class="link-index">17</span><span class="link-label">Play With Graphs — Amit M. Agarwal (PDF)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://teachmint.storage.googleapis.com/public/institute/members/fe8e57c9-6ca2-4ff0-93ee-a186b6fb3f5a.pdf"><span class="link-index">18</span><span class="link-label">Play With Graphs (External PDF)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://gamemath.com/"><span class="link-index">19</span><span class="link-label">3D Math Primer for Graphics and Game Development (Web Book)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
             </ol>
 
             <h3>Computer Science & SQL</h3>
-            <ol class="two-column-list">
-                <li><a href="https://mega.nz/file/lvkGwRaS#wGpjxbGn8qTILGtPyc_MlpgI9JEto5FlZZA-l4EnOoU">Data Structures and Algorithms — John Bullinaria (PDF)</a></li>
-                <li><a href="https://mega.nz/file/hisDlTBb#SqJPHkYHWPk1Or_RAZGBUJsQHk9Z4LFlmyomEVbSbhc">Open Data Structures (in Pseudocode) (PDF)</a></li>
-                <li><a href="https://mega.nz/file/lvcBgCZA#BPsSgCF7e10Xti8udqr5SHKxjE-6VZ5BFauV1kPhvPU">SQLite — Jay A. Kreibich (PDF)</a></li>
-                <li><a href="https://mega.nz/file/9qtDFLLC#MDCzpLpqafWULn6PQJuVpuEXKZi5iCTB3O_DAHPdI2k">Git Guide (PDF)</a></li>
-                <li><a href="https://mega.nz/file/83sTCbrb#-s_xKJtcCRmIkKD2VIxCPSt23r5X7xugq5ARGeoBV5M">Cyber Security — Hans-Petter Halvorsen (PDF)</a></li>
-                <li><a href="https://mega.nz/file/pjUygTpD#23KxmKdMSZSE3L1by_vvJHHpmqS_KkvhCYBvMjFUsK8">Building Versatile Mobile Apps with Python and REST (PDF)</a></li>
+            <ol class="link-grid-list two-column-list">
+                <li><a href="https://mega.nz/file/lvkGwRaS#wGpjxbGn8qTILGtPyc_MlpgI9JEto5FlZZA-l4EnOoU"><span class="link-index">01</span><span class="link-label">Data Structures and Algorithms — John Bullinaria (PDF)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://mega.nz/file/hisDlTBb#SqJPHkYHWPk1Or_RAZGBUJsQHk9Z4LFlmyomEVbSbhc"><span class="link-index">02</span><span class="link-label">Open Data Structures (in Pseudocode) (PDF)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://mega.nz/file/lvcBgCZA#BPsSgCF7e10Xti8udqr5SHKxjE-6VZ5BFauV1kPhvPU"><span class="link-index">03</span><span class="link-label">SQLite — Jay A. Kreibich (PDF)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://mega.nz/file/9qtDFLLC#MDCzpLpqafWULn6PQJuVpuEXKZi5iCTB3O_DAHPdI2k"><span class="link-index">04</span><span class="link-label">Git Guide (PDF)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://mega.nz/file/83sTCbrb#-s_xKJtcCRmIkKD2VIxCPSt23r5X7xugq5ARGeoBV5M"><span class="link-index">05</span><span class="link-label">Cyber Security — Hans-Petter Halvorsen (PDF)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://mega.nz/file/pjUygTpD#23KxmKdMSZSE3L1by_vvJHHpmqS_KkvhCYBvMjFUsK8"><span class="link-index">06</span><span class="link-label">Building Versatile Mobile Apps with Python and REST (PDF)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
             </ol>
 
             <h3>Data Visualization</h3>
-            <ol>
-                <li><a href="https://luutruvn.com/wp-content/uploads/2025/03/Storytelling-with-Data_-A-Data-Visualization-Guide-for-Business-Professionals-PDFDrive-.pdf">Storytelling with Data — Guide for Business Professionals (PDF)</a></li>
-                <li><a href="https://mega.nz/file/xvtkCCxB#udh8u4IJqD1L5NPqPc-GsojTtkog9F8GQ4JX-h-tWX0">Data Visualization Basics: Tools, Principles & Pitfalls — Michael Grossberg (PDF)</a></li>
+            <ol class="link-grid-list single-column-list">
+                <li><a href="https://luutruvn.com/wp-content/uploads/2025/03/Storytelling-with-Data_-A-Data-Visualization-Guide-for-Business-Professionals-PDFDrive-.pdf"><span class="link-index">01</span><span class="link-label">Storytelling with Data — Guide for Business Professionals (PDF)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://mega.nz/file/xvtkCCxB#udh8u4IJqD1L5NPqPc-GsojTtkog9F8GQ4JX-h-tWX0"><span class="link-index">02</span><span class="link-label">Data Visualization Basics: Tools, Principles & Pitfalls — Michael Grossberg (PDF)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
             </ol>
-        </section>
+        
+</section>
 
-        <section class="resource-section">
-            <h2 id="youtube">YouTube Channels & Playlists</h2>
+        <section class="resource-section" data-section-id="youtube" data-group="courses">
+
+            <div class="section-header"><h2 id="youtube">YouTube Channels & Playlists</h2><span class="section-count">62</span></div>
             <h3>Machine Learning</h3>
-            <ol class="two-column-list">
-                <li><a href="https://youtube.com/playlist?list=PLOU2XLYxmsIIuiBfYad6rFYQU_jL2ryal&si=Ilsi5AsqYEdBDC19">Machine Learning Recipes — Josh Gordon</a></li>
-                <li><a href="https://youtube.com/playlist?list=PLnvKubj2-I2LhIibS8TOGC42xsD3-liux&si=mNOEIgtvOygAbLlX">Machine Learning Course — MIT OpenCourseWare</a></li>
-                <li><a href="https://youtube.com/playlist?list=PLIg1dOXc_acbdJo-AE5RXpIM_rvwrerwR&si=vxCkmLjIMGBkYkoP">Introduction to Machine Learning — Sudeshna Sarkar</a></li>
-                <li><a href="https://youtube.com/playlist?list=PLyqSpQzTE6M-SISTunGRBRiZk7opYBf_K&si=2cTX7x12g5GYbqTT">ML for Engineering & Science Applications — IIT Madras / NPTEL</a></li>
-                <li><a href="https://youtube.com/playlist?list=PLoROMvodv4rMiGQp3WXShtMGgzqpfVfbU&si=bJG2cx_YWSNVLk6n">Stanford CS229: Machine Learning — Andrew Ng (Autumn 2018)</a></li>
-                <li><a href="https://youtube.com/playlist?list=PLoROMvodv4rNyWOpJg_Yh4NSqI4Z4vOYy&si=UZ-gwa3_7G0TZFs7">Stanford CS229: Machine Learning I (Spring 2022)</a></li>
-                <li><a href="https://youtube.com/playlist?list=PLQVvvaa0QuDfKTOs3Keq_kaG2P55YRn5v&si=o4ZqCJKkcDIAAVDM">Machine Learning with Python — sentdex</a></li>
-                <li><a href="https://youtube.com/playlist?list=PL2UML_KCiC0UlY7iCQDSiGDMovaupqc83&si=S_rLZFxLcJcwQ8le">Applied Machine Learning (Cornell CS 5787) — Volodymyr Kuleshov</a></li>
-                <li><a href="https://youtube.com/playlist?list=PLRKtJ4IpxJpDxl0NTvNYQWKCYzHNuy2xG&si=swnKkY54QNrMsaPZ">Making Friends with AI — Cassie Kozyrkov</a></li>
-                <li><a href="https://youtube.com/playlist?list=PLkDaE6sCZn6FNC6YRfRQc_FbeQrF8BwGI&si=Jon8PuzFSf5JQ2pf">Machine Learning Specialization — Andrew Ng</a></li>
-                <li><a href="https://youtube.com/playlist?list=PLblh5JKOoLUIcdlgu78MnlATeyx4cEVeR&si=UqBlyPCnFEy8NTAi">Machine Learning Fundamentals — StatQuest</a></li>
-                <li><a href="https://youtube.com/playlist?list=PLKnIA16_Rmvbr7zKYQuBfsVkjoLcJgxHH&si=RiJ8cjfn3LH4pcRI">100 Days of Machine Learning — CampusX</a></li>
-                <li><a href="https://youtube.com/playlist?list=PLZoTAELRMXVPMbdMTjwolBI0cJcvASePD&si=InDkNsht0IPLDumx">Machine Learning 2024 — Krish Naik</a></li>
-                <li><a href="https://youtube.com/playlist?list=PLeo1K3hjS3us_ELKYSj_Fth2tIEkdKXvV&si=L8K9pHGniB33T4Z6">Data Science Full Course (Python) — codebasics</a></li>
-                <li><a href="https://youtube.com/playlist?list=PLoROMvodv4rPP6braWoRt5UCXYZ71GZIQ&si=IdZrYy9qsjBQRtAA">Statistical Learning with Python — Stanford</a></li>
+            <ol class="link-grid-list two-column-list">
+                <li><a href="https://youtube.com/playlist?list=PLOU2XLYxmsIIuiBfYad6rFYQU_jL2ryal&si=Ilsi5AsqYEdBDC19"><span class="link-index">01</span><span class="link-label">Machine Learning Recipes — Josh Gordon</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://youtube.com/playlist?list=PLnvKubj2-I2LhIibS8TOGC42xsD3-liux&si=mNOEIgtvOygAbLlX"><span class="link-index">02</span><span class="link-label">Machine Learning Course — MIT OpenCourseWare</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://youtube.com/playlist?list=PLIg1dOXc_acbdJo-AE5RXpIM_rvwrerwR&si=vxCkmLjIMGBkYkoP"><span class="link-index">03</span><span class="link-label">Introduction to Machine Learning — Sudeshna Sarkar</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://youtube.com/playlist?list=PLyqSpQzTE6M-SISTunGRBRiZk7opYBf_K&si=2cTX7x12g5GYbqTT"><span class="link-index">04</span><span class="link-label">ML for Engineering & Science Applications — IIT Madras / NPTEL</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://youtube.com/playlist?list=PLoROMvodv4rMiGQp3WXShtMGgzqpfVfbU&si=bJG2cx_YWSNVLk6n"><span class="link-index">05</span><span class="link-label">Stanford CS229: Machine Learning — Andrew Ng (Autumn 2018)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://youtube.com/playlist?list=PLoROMvodv4rNyWOpJg_Yh4NSqI4Z4vOYy&si=UZ-gwa3_7G0TZFs7"><span class="link-index">06</span><span class="link-label">Stanford CS229: Machine Learning I (Spring 2022)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://youtube.com/playlist?list=PLQVvvaa0QuDfKTOs3Keq_kaG2P55YRn5v&si=o4ZqCJKkcDIAAVDM"><span class="link-index">07</span><span class="link-label">Machine Learning with Python — sentdex</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://youtube.com/playlist?list=PL2UML_KCiC0UlY7iCQDSiGDMovaupqc83&si=S_rLZFxLcJcwQ8le"><span class="link-index">08</span><span class="link-label">Applied Machine Learning (Cornell CS 5787) — Volodymyr Kuleshov</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://youtube.com/playlist?list=PLRKtJ4IpxJpDxl0NTvNYQWKCYzHNuy2xG&si=swnKkY54QNrMsaPZ"><span class="link-index">09</span><span class="link-label">Making Friends with AI — Cassie Kozyrkov</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://youtube.com/playlist?list=PLkDaE6sCZn6FNC6YRfRQc_FbeQrF8BwGI&si=Jon8PuzFSf5JQ2pf"><span class="link-index">10</span><span class="link-label">Machine Learning Specialization — Andrew Ng</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://youtube.com/playlist?list=PLblh5JKOoLUIcdlgu78MnlATeyx4cEVeR&si=UqBlyPCnFEy8NTAi"><span class="link-index">11</span><span class="link-label">Machine Learning Fundamentals — StatQuest</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://youtube.com/playlist?list=PLKnIA16_Rmvbr7zKYQuBfsVkjoLcJgxHH&si=RiJ8cjfn3LH4pcRI"><span class="link-index">12</span><span class="link-label">100 Days of Machine Learning — CampusX</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://youtube.com/playlist?list=PLZoTAELRMXVPMbdMTjwolBI0cJcvASePD&si=InDkNsht0IPLDumx"><span class="link-index">13</span><span class="link-label">Machine Learning 2024 — Krish Naik</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://youtube.com/playlist?list=PLeo1K3hjS3us_ELKYSj_Fth2tIEkdKXvV&si=L8K9pHGniB33T4Z6"><span class="link-index">14</span><span class="link-label">Data Science Full Course (Python) — codebasics</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://youtube.com/playlist?list=PLoROMvodv4rPP6braWoRt5UCXYZ71GZIQ&si=IdZrYy9qsjBQRtAA"><span class="link-index">15</span><span class="link-label">Statistical Learning with Python — Stanford</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
             </ol>
 
             <h3>Deep Learning & GenAI</h3>
-            <ol class="two-column-list">
-                <li><a href="https://youtube.com/playlist?list=PLyqSpQzTE6M9gCgajvQbc68Hk_JKGBAYT&si=P2qegqbFedZQ1mNs">Deep Learning — IIT Madras / NPTEL</a></li>
-                <li><a href="https://youtube.com/playlist?list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ&si=FDdSi4ErkJZr1baM">Neural Networks: Zero to Hero — Andrej Karpathy</a></li>
-                <li><a href="https://youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi&si=m_HRnBhTtzqQx7MP">Neural Networks — 3Blue1Brown</a></li>
-                <li><a href="https://youtube.com/playlist?list=PLblh5JKOoLUIxGDQs4LFFD--41Vzf-ME1&si=ooj4WZBT_LKq3xMt">Neural Networks & Deep Learning — StatQuest</a></li>
-                <li><a href="https://youtube.com/playlist?list=PLtBw6njQRU-rwp5__7C0oIVt26ZgjG9NI&si=wLnQmEKegM-1rXBo">MIT 6.S191: Intro to Deep Learning — Alexander Amini</a></li>
-                <li><a href="https://youtube.com/playlist?list=PL1T8fO7ArWleMMI8KPJ_5D5XSlovTW_Ur&si=wXhuJx3fzEOS2ZBG">Full Stack Deep Learning (2022)</a></li>
-                <li><a href="https://youtube.com/playlist?list=PL1T8fO7ArWleyIqOy37OVXsP4hFXymdOZ&si=HSO0RDFf3ernYjTv">LLM Bootcamp (Spring 2023) — Full Stack Deep Learning</a></li>
-                <li><a href="https://youtube.com/playlist?list=PL2L83ZcMO-5O7zNycUkS5WLgr33J3QxMK&si=aNCL6HP5s5GHkzmQ">Full Stack Practical Deep Learning — Neuralearn</a></li>
-                <li><a href="https://youtube.com/playlist?list=PL_Z2_U9MIJdNgFM7-f2fZ9ZxjVRP_jhJv&si=C5tLM_NuGf0nR4Tr">Deep Learning for Computer Vision (DL4CV) — Tali Dekel</a></li>
-                <li><a href="https://youtube.com/playlist?list=PL5-TkQAfAZFbzxjBHtzdVCWE0Zbhomg7r&si=MfXiuDAdOcpR0m21">Deep Learning for Computer Vision — University of Michigan</a></li>
-                <li><a href="https://youtube.com/playlist?list=PL3FW7Lu3i5JvHM8ljYj-zLfQRF3EO8sYv&si=Px0Rf4geALocTDdT">Stanford CS231n: CNNs for Visual Recognition</a></li>
-                <li><a href="https://youtube.com/playlist?list=PLQVvvaa0QuDcjD5BAw2DxE6OF2tius3V3&si=V-m69VJu_sMdmAMC">Neural Networks from Scratch in Python — sentdex</a></li>
-                <li><a href="https://youtube.com/playlist?list=PL8PYTP1V4I8D0UkqW2fEhgLrnlDW9QK7z&si=FotxHxxGJ12yjeCE">CMU Advanced NLP 2022 — Graham Neubig</a></li>
-                <li><a href="https://youtu.be/WgPbbWmnXJ8?si=wz4zPv53gJ3kB4YK">Object Detection 101 Course — Murtaza's Workshop</a></li>
-                <li><a href="https://youtu.be/-UjytpbqX4A?si=sB74Lk4hpD95sfT4">Graph Neural Networks with PyTorch Geometric — Stanford</a></li>
-                <li><a href="https://youtube.com/playlist?list=PLoROMvodv4rNiJRchCzutFw5ItR_Z27CM&si=pJFH2egOYMg4orRe">Stanford CS25: Transformers United</a></li>
-                <li><a href="https://youtube.com/playlist?list=PLoROMvodv4rOSH4v6133s9LFPRHjEmbmJ&si=oDDVtTi44K7R8qaP">Stanford CS224N: NLP with Deep Learning</a></li>
-                <li><a href="https://youtu.be/9vM4p9NN0Ts?si=7gHImwZ070XEFgkz">Stanford CS229: Building Large Language Models (LLMs)</a></li>
-                <li><a href="https://youtu.be/vw-KWfKwvTQ?list=PLZZOMOsXweJRxulFyf1OmC1dbuviHamc0">GPT-4: How It Works & Building Apps — CS50 Tech Talk</a></li>
-                <li><a href="https://youtube.com/playlist?list=PLnSYPjg2dHQKdig0vVbN-ZnEU0yNJ1mo5&si=ErkZCx3XawnZnyWz">Introduction to Data-Centric AI — MIT IAP 2023</a></li>
+            <ol class="link-grid-list two-column-list">
+                <li><a href="https://youtube.com/playlist?list=PLyqSpQzTE6M9gCgajvQbc68Hk_JKGBAYT&si=P2qegqbFedZQ1mNs"><span class="link-index">01</span><span class="link-label">Deep Learning — IIT Madras / NPTEL</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://youtube.com/playlist?list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ&si=FDdSi4ErkJZr1baM"><span class="link-index">02</span><span class="link-label">Neural Networks: Zero to Hero — Andrej Karpathy</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi&si=m_HRnBhTtzqQx7MP"><span class="link-index">03</span><span class="link-label">Neural Networks — 3Blue1Brown</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://youtube.com/playlist?list=PLblh5JKOoLUIxGDQs4LFFD--41Vzf-ME1&si=ooj4WZBT_LKq3xMt"><span class="link-index">04</span><span class="link-label">Neural Networks & Deep Learning — StatQuest</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://youtube.com/playlist?list=PLtBw6njQRU-rwp5__7C0oIVt26ZgjG9NI&si=wLnQmEKegM-1rXBo"><span class="link-index">05</span><span class="link-label">MIT 6.S191: Intro to Deep Learning — Alexander Amini</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://youtube.com/playlist?list=PL1T8fO7ArWleMMI8KPJ_5D5XSlovTW_Ur&si=wXhuJx3fzEOS2ZBG"><span class="link-index">06</span><span class="link-label">Full Stack Deep Learning (2022)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://youtube.com/playlist?list=PL1T8fO7ArWleyIqOy37OVXsP4hFXymdOZ&si=HSO0RDFf3ernYjTv"><span class="link-index">07</span><span class="link-label">LLM Bootcamp (Spring 2023) — Full Stack Deep Learning</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://youtube.com/playlist?list=PL2L83ZcMO-5O7zNycUkS5WLgr33J3QxMK&si=aNCL6HP5s5GHkzmQ"><span class="link-index">08</span><span class="link-label">Full Stack Practical Deep Learning — Neuralearn</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://youtube.com/playlist?list=PL_Z2_U9MIJdNgFM7-f2fZ9ZxjVRP_jhJv&si=C5tLM_NuGf0nR4Tr"><span class="link-index">09</span><span class="link-label">Deep Learning for Computer Vision (DL4CV) — Tali Dekel</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://youtube.com/playlist?list=PL5-TkQAfAZFbzxjBHtzdVCWE0Zbhomg7r&si=MfXiuDAdOcpR0m21"><span class="link-index">10</span><span class="link-label">Deep Learning for Computer Vision — University of Michigan</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://youtube.com/playlist?list=PL3FW7Lu3i5JvHM8ljYj-zLfQRF3EO8sYv&si=Px0Rf4geALocTDdT"><span class="link-index">11</span><span class="link-label">Stanford CS231n: CNNs for Visual Recognition</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://youtube.com/playlist?list=PLQVvvaa0QuDcjD5BAw2DxE6OF2tius3V3&si=V-m69VJu_sMdmAMC"><span class="link-index">12</span><span class="link-label">Neural Networks from Scratch in Python — sentdex</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://youtube.com/playlist?list=PL8PYTP1V4I8D0UkqW2fEhgLrnlDW9QK7z&si=FotxHxxGJ12yjeCE"><span class="link-index">13</span><span class="link-label">CMU Advanced NLP 2022 — Graham Neubig</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://youtu.be/WgPbbWmnXJ8?si=wz4zPv53gJ3kB4YK"><span class="link-index">14</span><span class="link-label">Object Detection 101 Course — Murtaza's Workshop</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://youtu.be/-UjytpbqX4A?si=sB74Lk4hpD95sfT4"><span class="link-index">15</span><span class="link-label">Graph Neural Networks with PyTorch Geometric — Stanford</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://youtube.com/playlist?list=PLoROMvodv4rNiJRchCzutFw5ItR_Z27CM&si=pJFH2egOYMg4orRe"><span class="link-index">16</span><span class="link-label">Stanford CS25: Transformers United</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://youtube.com/playlist?list=PLoROMvodv4rOSH4v6133s9LFPRHjEmbmJ&si=oDDVtTi44K7R8qaP"><span class="link-index">17</span><span class="link-label">Stanford CS224N: NLP with Deep Learning</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://youtu.be/9vM4p9NN0Ts?si=7gHImwZ070XEFgkz"><span class="link-index">18</span><span class="link-label">Stanford CS229: Building Large Language Models (LLMs)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://youtu.be/vw-KWfKwvTQ?list=PLZZOMOsXweJRxulFyf1OmC1dbuviHamc0"><span class="link-index">19</span><span class="link-label">GPT-4: How It Works & Building Apps — CS50 Tech Talk</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://youtube.com/playlist?list=PLnSYPjg2dHQKdig0vVbN-ZnEU0yNJ1mo5&si=ErkZCx3XawnZnyWz"><span class="link-index">20</span><span class="link-label">Introduction to Data-Centric AI — MIT IAP 2023</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
             </ol>
 
             <h3>Math & Statistics</h3>
-            <ol class="two-column-list">
-                <li><a href="https://youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab&si=OhnoZLwKBZLrrPd4">Essence of Linear Algebra — 3Blue1Brown</a></li>
-                <li><a href="https://youtube.com/playlist?list=PL221E2BBF13BECF6C&si=M30TibFEqnmtirpl">MIT 18.06SC Linear Algebra — Gilbert Strang</a></li>
-                <li><a href="https://youtube.com/playlist?list=PLRDl2inPrWQW1QSWhBU0ki-jq_uElkh2a&si=S8__qGKGZ4hmq4IB">Linear Algebra for Machine Learning — Jon Krohn</a></li>
-                <li><a href="https://youtube.com/playlist?list=PLZHQObOWTQDMsr9K-rj53DwVRMYO3t5Yr&si=06qjm3rqNeWmrlWG">Essence of Calculus — 3Blue1Brown</a></li>
-                <li><a href="https://youtube.com/playlist?list=PLMrJAkhIeNNSVjnsviglFoY2nXildDCcv&si=Btwv9drlSDTv1NZz">Singular Value Decomposition (SVD) — Steve Brunton</a></li>
-                <li><a href="https://youtube.com/playlist?list=PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9&si=A4SV3ghvmkZSSBu5">Statistics Fundamentals — StatQuest</a></li>
-                <li><a href="https://youtube.com/playlist?list=PL2SOU6wwxB0uwwH80KTQ6ht66KWxbzTIo&si=N3nZDx9NoMZWAeN4">Statistics 110: Probability — Harvard University</a></li>
-                <li><a href="https://youtube.com/playlist?list=PLoROMvodv4rOpr_A7B9SriE_iZmkanvUg&si=aFytAXi_Dl0Neumf">Stanford CS109: Probability for Computer Scientists</a></li>
-                <li><a href="https://youtube.com/playlist?list=PLoROMvodv4rMJqxxviPa4AmDClvcbHi6h&si=4nWPM28XRrvXdykG">Stanford EE364A: Convex Optimization I — Stephen Boyd</a></li>
-                <li><a href="https://youtube.com/playlist?list=PL0o_zxa4K1BVsziIRdfv4Hl4UIqDZhXWV&si=K0au3Xbw0QKeleNw">Statistics — The Organic Chemistry Tutor</a></li>
-                <li><a href="https://youtube.com/playlist?list=PL8dPuuaLjXtNM_Y-bUAhblSAdWRnmBUcr&si=GBrJjGQR8pxhaltg">Statistics — CrashCourse</a></li>
-                <li><a href="https://youtube.com/playlist?list=PLOg0ngHtcqbPTlZzRHA2ocQZqB1D_qZ5V&si=pSDgXg9mI3UwQh70">Introduction to Statistical Learning — Stanford</a></li>
-                <li><a href="https://youtube.com/playlist?list=PLbN57C5Zdl6j_qJA-pARJnKsmROzPnO9V&si=-x8M6m64Rj7EuAlT">Nonlinear Dynamics and Chaos — Steven Strogatz (Cornell)</a></li>
-                <li><a href="https://youtube.com/playlist?list=PLpyc33gOcbVA4qXMoQ5vmhefTruk5t9lt&si=mMew9S2Sh5ljrKrh">Quantitative Aptitude Tutorials — CareerRide</a></li>
-                <li><a href="https://youtu.be/zPgfIOWVnF4?si=HPMrmTalrcSiyUNG">Learn Algebra 1 and 2 in One Video — Derek Banas</a></li>
+            <ol class="link-grid-list two-column-list">
+                <li><a href="https://youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab&si=OhnoZLwKBZLrrPd4"><span class="link-index">01</span><span class="link-label">Essence of Linear Algebra — 3Blue1Brown</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://youtube.com/playlist?list=PL221E2BBF13BECF6C&si=M30TibFEqnmtirpl"><span class="link-index">02</span><span class="link-label">MIT 18.06SC Linear Algebra — Gilbert Strang</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://youtube.com/playlist?list=PLRDl2inPrWQW1QSWhBU0ki-jq_uElkh2a&si=S8__qGKGZ4hmq4IB"><span class="link-index">03</span><span class="link-label">Linear Algebra for Machine Learning — Jon Krohn</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://youtube.com/playlist?list=PLZHQObOWTQDMsr9K-rj53DwVRMYO3t5Yr&si=06qjm3rqNeWmrlWG"><span class="link-index">04</span><span class="link-label">Essence of Calculus — 3Blue1Brown</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://youtube.com/playlist?list=PLMrJAkhIeNNSVjnsviglFoY2nXildDCcv&si=Btwv9drlSDTv1NZz"><span class="link-index">05</span><span class="link-label">Singular Value Decomposition (SVD) — Steve Brunton</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://youtube.com/playlist?list=PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9&si=A4SV3ghvmkZSSBu5"><span class="link-index">06</span><span class="link-label">Statistics Fundamentals — StatQuest</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://youtube.com/playlist?list=PL2SOU6wwxB0uwwH80KTQ6ht66KWxbzTIo&si=N3nZDx9NoMZWAeN4"><span class="link-index">07</span><span class="link-label">Statistics 110: Probability — Harvard University</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://youtube.com/playlist?list=PLoROMvodv4rOpr_A7B9SriE_iZmkanvUg&si=aFytAXi_Dl0Neumf"><span class="link-index">08</span><span class="link-label">Stanford CS109: Probability for Computer Scientists</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://youtube.com/playlist?list=PLoROMvodv4rMJqxxviPa4AmDClvcbHi6h&si=4nWPM28XRrvXdykG"><span class="link-index">09</span><span class="link-label">Stanford EE364A: Convex Optimization I — Stephen Boyd</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://youtube.com/playlist?list=PL0o_zxa4K1BVsziIRdfv4Hl4UIqDZhXWV&si=K0au3Xbw0QKeleNw"><span class="link-index">10</span><span class="link-label">Statistics — The Organic Chemistry Tutor</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://youtube.com/playlist?list=PL8dPuuaLjXtNM_Y-bUAhblSAdWRnmBUcr&si=GBrJjGQR8pxhaltg"><span class="link-index">11</span><span class="link-label">Statistics — CrashCourse</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://youtube.com/playlist?list=PLOg0ngHtcqbPTlZzRHA2ocQZqB1D_qZ5V&si=pSDgXg9mI3UwQh70"><span class="link-index">12</span><span class="link-label">Introduction to Statistical Learning — Stanford</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://youtube.com/playlist?list=PLbN57C5Zdl6j_qJA-pARJnKsmROzPnO9V&si=-x8M6m64Rj7EuAlT"><span class="link-index">13</span><span class="link-label">Nonlinear Dynamics and Chaos — Steven Strogatz (Cornell)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://youtube.com/playlist?list=PLpyc33gOcbVA4qXMoQ5vmhefTruk5t9lt&si=mMew9S2Sh5ljrKrh"><span class="link-index">14</span><span class="link-label">Quantitative Aptitude Tutorials — CareerRide</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://youtu.be/zPgfIOWVnF4?si=HPMrmTalrcSiyUNG"><span class="link-index">15</span><span class="link-label">Learn Algebra 1 and 2 in One Video — Derek Banas</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
             </ol>
 
             <h3>Power BI, Tableau & Data Visualization</h3>
-            <ol class="two-column-list">
-                <li><a href="https://www.youtube.com/@HowtoPowerBI">How to Power BI — Bas Dohmen (Channel)</a></li>
-                <li><a href="https://youtube.com/playlist?list=PLk-s1KYuT-PmgxTJKTcXwvxBgMb7rUnza&si=C2kh1qkvHCrhF6gq">Scenario-Based Power BI Q&A (Advanced Playlist)</a></li>
-                <li><a href="https://youtube.com/playlist?list=PLRfaJ7ZL0cF7f6EQL-mGk63ElvpWzs2z-&si=7UWzB8A8HWt81zv-">Tableau Functions Tutorial Series</a></li>
-                <li><a href="https://www.youtube.com/@learnwidgiggs/playlists">LearnWidGiggs — Data Analytics & BI Playlists (Channel)</a></li>
-                <li><a href="https://youtube.com/playlist?list=PLJicmE8fK0EgI__8e2HP-EZDJuvIF3RsT&si=HiuRs7VvfuoIg7aV">Visualizing Data — TED-Ed</a></li>
+            <ol class="link-grid-list two-column-list">
+                <li><a href="https://www.youtube.com/@HowtoPowerBI"><span class="link-index">01</span><span class="link-label">How to Power BI — Bas Dohmen (Channel)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://youtube.com/playlist?list=PLk-s1KYuT-PmgxTJKTcXwvxBgMb7rUnza&si=C2kh1qkvHCrhF6gq"><span class="link-index">02</span><span class="link-label">Scenario-Based Power BI Q&A (Advanced Playlist)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://youtube.com/playlist?list=PLRfaJ7ZL0cF7f6EQL-mGk63ElvpWzs2z-&si=7UWzB8A8HWt81zv-"><span class="link-index">03</span><span class="link-label">Tableau Functions Tutorial Series</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://www.youtube.com/@learnwidgiggs/playlists"><span class="link-index">04</span><span class="link-label">LearnWidGiggs — Data Analytics & BI Playlists (Channel)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://youtube.com/playlist?list=PLJicmE8fK0EgI__8e2HP-EZDJuvIF3RsT&si=HiuRs7VvfuoIg7aV"><span class="link-index">05</span><span class="link-label">Visualizing Data — TED-Ed</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
             </ol>
 
             <h3>Python, Computer Science & MLOps</h3>
-            <ol class="two-column-list">
-                <li><a href="https://youtu.be/ZjrUmNq41Eo?si=PBXu1E9IitfYvH00">Data Science Best Practices with pandas — Kevin Markham (PyCon 2019)</a></li>
-                <li><a href="https://youtube.com/playlist?list=PLhQjrBD2T381WAHyx1pq-sBfykqMBI7V4&si=rUp3X6LTzCHrpmuI">CS50x 2024 Lectures — Harvard</a></li>
-                <li><a href="https://youtube.com/playlist?list=PL8ED50412A17D4C8B&si=5PgCRNuTaGfcFb8F">Programming Paradigms (CS107) — Prof. Jerry Cain (Stanford)</a></li>
-                <li><a href="https://youtube.com/playlist?list=PLkDaE6sCZn6GMoA0wbpJLi3t34Gd8l0aK&si=dncukbt-PJH3YLGF">Machine Learning Engineering for Production (MLOps) Specialization</a></li>
-                <li><a href="https://youtu.be/Kvxaj6pHeVA">Introduction to MLOps</a></li>
-                <li><a href="https://youtu.be/6wWdNg0GMV4">Building a Machine Learning Pipeline with Kubeflow</a></li>
+            <ol class="link-grid-list two-column-list">
+                <li><a href="https://youtu.be/ZjrUmNq41Eo?si=PBXu1E9IitfYvH00"><span class="link-index">01</span><span class="link-label">Data Science Best Practices with pandas — Kevin Markham (PyCon 2019)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://youtube.com/playlist?list=PLhQjrBD2T381WAHyx1pq-sBfykqMBI7V4&si=rUp3X6LTzCHrpmuI"><span class="link-index">02</span><span class="link-label">CS50x 2024 Lectures — Harvard</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://youtube.com/playlist?list=PL8ED50412A17D4C8B&si=5PgCRNuTaGfcFb8F"><span class="link-index">03</span><span class="link-label">Programming Paradigms (CS107) — Prof. Jerry Cain (Stanford)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://youtube.com/playlist?list=PLkDaE6sCZn6GMoA0wbpJLi3t34Gd8l0aK&si=dncukbt-PJH3YLGF"><span class="link-index">04</span><span class="link-label">Machine Learning Engineering for Production (MLOps) Specialization</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://youtu.be/Kvxaj6pHeVA"><span class="link-index">05</span><span class="link-label">Introduction to MLOps</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://youtu.be/6wWdNg0GMV4"><span class="link-index">06</span><span class="link-label">Building a Machine Learning Pipeline with Kubeflow</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
             </ol>
 
             <h3>Career & Interviews</h3>
-            <ol>
-                <li><a href="https://www.youtube.com/live/6FfJy66-sHw?si=MeIiOWQ_NdSwTV20&t=4428">Data Analyst Job Roundtable — Codebasics Unfiltered</a></li>
+            <ol class="link-grid-list single-column-list">
+                <li><a href="https://www.youtube.com/live/6FfJy66-sHw?si=MeIiOWQ_NdSwTV20&t=4428"><span class="link-index">01</span><span class="link-label">Data Analyst Job Roundtable — Codebasics Unfiltered</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
             </ol>
-        </section>
+        
+</section>
 
-        <section class="resource-section">
-            <h2 id="papers">Research Papers</h2>
-            <ol class="two-column-list">
-                <li><a href="https://mega.nz/file/8qlHnaCa#hL_ouzy0wGcKGTAR971Pvi556sj_9GjVN2L9Knpo2W4">Attention Is All You Need (PDF)</a></li>
-                <li><a href="https://mega.nz/file/M3dBxCAS#-CQf5EKXiCzGRRrbuwN4vRtWMHvEtDAEPUqrxvchpcI">Deep Learning — Nature Review (PDF)</a></li>
-                <li><a href="https://mega.nz/file/F2ckjTQT#AubSJOdzCr6xoV4b3W_dk0hxV24_Rx6jQWzZyOcPzj4">A Few Useful Things to Know About Machine Learning — Pedro Domingos (PDF)</a></li>
-                <li><a href="https://mega.nz/file/g2sxCJiD#fLhKD_nvalCMxjz3mydZLe-Cur3Sj4WfMaYvPLrNIME">Comprehensive Overview of Large Language Models (PDF)</a></li>
-                <li><a href="https://mega.nz/file/QjEiQKrL#mnk1ri1NYkSijxkXN59qEVRH7oO68L-XY3OLU8Pwb78">Gemini 1.0 Technical Report (PDF)</a></li>
-                <li><a href="https://mega.nz/file/wnVEXKhI#nnztPtBfUM3x0JDceU75onZblxTk2BnnQOquScnxXxk">Med-PaLM Preprint (PDF)</a></li>
-                <li><a href="https://mega.nz/file/pyUxyDzT#CNw7-fqsL-BD-H6OO-DYH_nKCqiQmQoFI3Mnj2udD8E">Towards Expert-Level Medical Question Answering with LLMs — Med-PaLM 2 (PDF)</a></li>
-                <li><a href="https://mega.nz/file/V2UGQZiZ#IBY1ySD79K8_v5bc4TOE_ja9oDZuq4eVcFTjTAfvSyw">Machine Learning: Trends, Perspectives, and Prospects (PDF)</a></li>
-                <li><a href="https://mega.nz/file/silRiRYI#rD1JmS6XnfWkVM4gy2nYYFy9L7t9VJzJbfbcDlKAKlo">Trends in Artificial Intelligence (PDF)</a></li>
-                <li><a href="https://mega.nz/file/lrkiCBRZ#eO3amieklU2533aGa0OnLKjL2LI3OgnA_APQafbUWQ4">AI in the Enterprise — IBM (PDF)</a></li>
-                <li><a href="https://mega.nz/file/I2EBnbYB#Brbo9Lr28oV4HRAal4y3qt-NTicI0cnLw4bpYYEr20M">The Analytics Academy: Bridging Human and Artificial Intelligence (PDF)</a></li>
-                <li><a href="https://mega.nz/file/o7FFwT6T#IOZ6c6Pc0QRR7gxKt6_2Ml2mjmkU_Sn69FqHsBdITHE">CIA-RDP96 Document (PDF)</a></li>
+        <section class="resource-section" data-section-id="papers" data-group="research">
+
+            <div class="section-header"><h2 id="papers">Research Papers</h2><span class="section-count">12</span></div>
+            <ol class="link-grid-list two-column-list">
+                <li><a href="https://mega.nz/file/8qlHnaCa#hL_ouzy0wGcKGTAR971Pvi556sj_9GjVN2L9Knpo2W4"><span class="link-index">01</span><span class="link-label">Attention Is All You Need (PDF)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://mega.nz/file/M3dBxCAS#-CQf5EKXiCzGRRrbuwN4vRtWMHvEtDAEPUqrxvchpcI"><span class="link-index">02</span><span class="link-label">Deep Learning — Nature Review (PDF)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://mega.nz/file/F2ckjTQT#AubSJOdzCr6xoV4b3W_dk0hxV24_Rx6jQWzZyOcPzj4"><span class="link-index">03</span><span class="link-label">A Few Useful Things to Know About Machine Learning — Pedro Domingos (PDF)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://mega.nz/file/g2sxCJiD#fLhKD_nvalCMxjz3mydZLe-Cur3Sj4WfMaYvPLrNIME"><span class="link-index">04</span><span class="link-label">Comprehensive Overview of Large Language Models (PDF)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://mega.nz/file/QjEiQKrL#mnk1ri1NYkSijxkXN59qEVRH7oO68L-XY3OLU8Pwb78"><span class="link-index">05</span><span class="link-label">Gemini 1.0 Technical Report (PDF)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://mega.nz/file/wnVEXKhI#nnztPtBfUM3x0JDceU75onZblxTk2BnnQOquScnxXxk"><span class="link-index">06</span><span class="link-label">Med-PaLM Preprint (PDF)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://mega.nz/file/pyUxyDzT#CNw7-fqsL-BD-H6OO-DYH_nKCqiQmQoFI3Mnj2udD8E"><span class="link-index">07</span><span class="link-label">Towards Expert-Level Medical Question Answering with LLMs — Med-PaLM 2 (PDF)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://mega.nz/file/V2UGQZiZ#IBY1ySD79K8_v5bc4TOE_ja9oDZuq4eVcFTjTAfvSyw"><span class="link-index">08</span><span class="link-label">Machine Learning: Trends, Perspectives, and Prospects (PDF)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://mega.nz/file/silRiRYI#rD1JmS6XnfWkVM4gy2nYYFy9L7t9VJzJbfbcDlKAKlo"><span class="link-index">09</span><span class="link-label">Trends in Artificial Intelligence (PDF)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://mega.nz/file/lrkiCBRZ#eO3amieklU2533aGa0OnLKjL2LI3OgnA_APQafbUWQ4"><span class="link-index">10</span><span class="link-label">AI in the Enterprise — IBM (PDF)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://mega.nz/file/I2EBnbYB#Brbo9Lr28oV4HRAal4y3qt-NTicI0cnLw4bpYYEr20M"><span class="link-index">11</span><span class="link-label">The Analytics Academy: Bridging Human and Artificial Intelligence (PDF)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://mega.nz/file/o7FFwT6T#IOZ6c6Pc0QRR7gxKt6_2Ml2mjmkU_Sn69FqHsBdITHE"><span class="link-index">12</span><span class="link-label">CIA-RDP96 Document (PDF)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
             </ol>
-        </section>
+        
+</section>
 
-        <section class="resource-section">
-            <h2 id="cheatsheets">Cheat Sheets & Notes</h2>
+        <section class="resource-section" data-section-id="cheatsheets" data-group="reading">
+
+            <div class="section-header"><h2 id="cheatsheets">Cheat Sheets & Notes</h2><span class="section-count">18</span></div>
             <h3>Handwritten Notes</h3>
-            <ol>
-                <li><a href="https://mega.nz/file/U6E1wLxC#Manp0QTkWFGo1U6N5vKD7x8fJyiHh5_cEZ8Pylc9yZs">1. Supervised ML: Classification & Regression (PDF)</a></li>
-                <li><a href="https://mega.nz/file/EmNnwTxS#0kUa38c_7VEuaYY4DP_RwxQms-zK3CQGXyV0zzMGLjs">2. Advanced Learning Algorithms I (PDF)</a></li>
-                <li><a href="https://mega.nz/file/d7U33ZjA#Kt6AXkd4wtrppazrE5RZdAvABgUV-KikkxJsMbjzW0o">3. Advanced Learning Algorithms II (PDF)</a></li>
-                <li><a href="https://mega.nz/file/UishXKzD#EkWQ8motyr7PIW5YE3gisxqkGG-0M2a-lf4wm_iBhHg">4. Unsupervised Learning & Recommenders (PDF)</a></li>
-                <li><a href="https://mega.nz/file/hnV1XLgb#ykp6fdaMkD8MK72Vwp2qUKNcbkybmfhWDL-40yAzK5c">5. Reinforcement Learning (PDF)</a></li>
+            <ol class="link-grid-list single-column-list">
+                <li><a href="https://mega.nz/file/U6E1wLxC#Manp0QTkWFGo1U6N5vKD7x8fJyiHh5_cEZ8Pylc9yZs"><span class="link-index">01</span><span class="link-label">1. Supervised ML: Classification & Regression (PDF)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://mega.nz/file/EmNnwTxS#0kUa38c_7VEuaYY4DP_RwxQms-zK3CQGXyV0zzMGLjs"><span class="link-index">02</span><span class="link-label">2. Advanced Learning Algorithms I (PDF)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://mega.nz/file/d7U33ZjA#Kt6AXkd4wtrppazrE5RZdAvABgUV-KikkxJsMbjzW0o"><span class="link-index">03</span><span class="link-label">3. Advanced Learning Algorithms II (PDF)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://mega.nz/file/UishXKzD#EkWQ8motyr7PIW5YE3gisxqkGG-0M2a-lf4wm_iBhHg"><span class="link-index">04</span><span class="link-label">4. Unsupervised Learning & Recommenders (PDF)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://mega.nz/file/hnV1XLgb#ykp6fdaMkD8MK72Vwp2qUKNcbkybmfhWDL-40yAzK5c"><span class="link-index">05</span><span class="link-label">5. Reinforcement Learning (PDF)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
             </ol>
 
             <h3>ML & Statistics</h3>
-            <ol class="two-column-list">
-                <li><a href="https://mega.nz/file/8ndwxKKC#1DRlJzwcehvjtHR1eKlMfiALYDs6dKn51emqm5gotqM">Data Science Cheat Sheets Collection — Abid Ali Awan (PDF)</a></li>
-                <li><a href="https://mega.nz/file/hzNTQbgB#L-Twe5T1X4smAU16DO7p0yvOEUT4eHZGjezWpE_Qmeg">Machine Learning Regression Cheat Sheet (PDF)</a></li>
-                <li><a href="https://mega.nz/file/ty1A0KZa#n1oiOx9vm6jKVeW8jP1FAZLD9Q7U0tCzh9SYSPk9Rt4">Machine Learning Segmentation & Clustering Cheat Sheet (PDF)</a></li>
-                <li><a href="https://mega.nz/file/M2MzDZbC#xfP8x0p8ABFjWZ8pphoa2f8Tec_hQbONUieKNWCQK1o">Stanford Statistics Cheat Sheet (Amidi) (PDF)</a></li>
+            <ol class="link-grid-list two-column-list">
+                <li><a href="https://mega.nz/file/8ndwxKKC#1DRlJzwcehvjtHR1eKlMfiALYDs6dKn51emqm5gotqM"><span class="link-index">01</span><span class="link-label">Data Science Cheat Sheets Collection — Abid Ali Awan (PDF)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://mega.nz/file/hzNTQbgB#L-Twe5T1X4smAU16DO7p0yvOEUT4eHZGjezWpE_Qmeg"><span class="link-index">02</span><span class="link-label">Machine Learning Regression Cheat Sheet (PDF)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://mega.nz/file/ty1A0KZa#n1oiOx9vm6jKVeW8jP1FAZLD9Q7U0tCzh9SYSPk9Rt4"><span class="link-index">03</span><span class="link-label">Machine Learning Segmentation & Clustering Cheat Sheet (PDF)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://mega.nz/file/M2MzDZbC#xfP8x0p8ABFjWZ8pphoa2f8Tec_hQbONUieKNWCQK1o"><span class="link-index">04</span><span class="link-label">Stanford Statistics Cheat Sheet (Amidi) (PDF)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
             </ol>
 
             <h3>Python & Libraries</h3>
-            <ol class="two-column-list">
-                <li><a href="https://mega.nz/file/suET0L7R#rFMNVf_Lbf_tzgz8-MChddD59nt5WdCiGHUb1LczMBM">Data Science with Python Workflow Cheat Sheet (PDF)</a></li>
-                <li><a href="https://mega.nz/file/tvUWFCAJ#H8Hv_TpJnry9W5hUMr_sMe-Ibg-c0yXUylqgq6Dj9_M">Matplotlib Cheat Sheet (PDF)</a></li>
-                <li><a href="https://mega.nz/file/MmECWbDT#b-H2ooVGx7qVkXptptpBWqH7u6S_MJz8_xMbSmaxVCo">NumPy Cheat Sheet (PDF)</a></li>
-                <li><a href="https://mega.nz/file/cyFkTCiY#CACWkzYUeJrT4CpLbE7teAOO_MT-ivlMMMRU3WkM6nk">Pandas Cheat Sheet (PDF)</a></li>
-                <li><a href="https://mega.nz/file/l2d1UAJR#Ess0N1LaOvgOUyY3eLL2zkMhZFMRRfCFqMeG-_QVugk">Python 3 Cheat Sheet — Laurent Pointal (PDF)</a></li>
-                <li><a href="https://mega.nz/file/h2UxUYAI#YWctItRgW3IaBhExG-YlDBgi2KuLkF_dYDPRXW7TmtI">Python 2.4 Quick Reference Card — Laurent Pointal (PDF)</a></li>
-                <li><a href="https://mega.nz/file/s39imYhI#mKZ7KvH3FqXkrwk5fKVZ0OYpPorTHXiDBFYyPBghdYg">Python Tutorial Code Reference — Mustafa Germec (PDF)</a></li>
+            <ol class="link-grid-list two-column-list">
+                <li><a href="https://mega.nz/file/suET0L7R#rFMNVf_Lbf_tzgz8-MChddD59nt5WdCiGHUb1LczMBM"><span class="link-index">01</span><span class="link-label">Data Science with Python Workflow Cheat Sheet (PDF)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://mega.nz/file/tvUWFCAJ#H8Hv_TpJnry9W5hUMr_sMe-Ibg-c0yXUylqgq6Dj9_M"><span class="link-index">02</span><span class="link-label">Matplotlib Cheat Sheet (PDF)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://mega.nz/file/MmECWbDT#b-H2ooVGx7qVkXptptpBWqH7u6S_MJz8_xMbSmaxVCo"><span class="link-index">03</span><span class="link-label">NumPy Cheat Sheet (PDF)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://mega.nz/file/cyFkTCiY#CACWkzYUeJrT4CpLbE7teAOO_MT-ivlMMMRU3WkM6nk"><span class="link-index">04</span><span class="link-label">Pandas Cheat Sheet (PDF)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://mega.nz/file/l2d1UAJR#Ess0N1LaOvgOUyY3eLL2zkMhZFMRRfCFqMeG-_QVugk"><span class="link-index">05</span><span class="link-label">Python 3 Cheat Sheet — Laurent Pointal (PDF)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://mega.nz/file/h2UxUYAI#YWctItRgW3IaBhExG-YlDBgi2KuLkF_dYDPRXW7TmtI"><span class="link-index">06</span><span class="link-label">Python 2.4 Quick Reference Card — Laurent Pointal (PDF)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://mega.nz/file/s39imYhI#mKZ7KvH3FqXkrwk5fKVZ0OYpPorTHXiDBFYyPBghdYg"><span class="link-index">07</span><span class="link-label">Python Tutorial Code Reference — Mustafa Germec (PDF)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
             </ol>
 
             <h3>SQL & Linux</h3>
-            <ol>
-                <li><a href="https://mega.nz/file/Vj1EXZDb#GQUh0e9Fbrk2DFWFSkC29vvV3VK2hHkkZDl8gjSiGeE">SQL Cheat Sheet (PDF)</a></li>
-                <li><a href="https://mega.nz/file/dqs2zY4A#qdBbdO6bF5cO5nMAoHy7ejyy1Jbp5vENcOKMrislUqY">Linux Command Line Cheat Sheet (PDF)</a></li>
+            <ol class="link-grid-list single-column-list">
+                <li><a href="https://mega.nz/file/Vj1EXZDb#GQUh0e9Fbrk2DFWFSkC29vvV3VK2hHkkZDl8gjSiGeE"><span class="link-index">01</span><span class="link-label">SQL Cheat Sheet (PDF)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://mega.nz/file/dqs2zY4A#qdBbdO6bF5cO5nMAoHy7ejyy1Jbp5vENcOKMrislUqY"><span class="link-index">02</span><span class="link-label">Linux Command Line Cheat Sheet (PDF)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
             </ol>
-        </section>
+        
+</section>
 
-        <section class="resource-section">
-            <h2 id="courses">Courses & Platforms</h2>
-            <ol class="two-column-list">
-                <li><a href="https://developers.google.com/machine-learning">Google Machine Learning Education</a></li>
-                <li><a href="https://skillbuilder.aws/products#machine-learning">AWS Skill Builder — Machine Learning</a></li>
-                <li><a href="https://www.kaggle.com/learn">Kaggle Learn — Free Micro-Courses</a></li>
-                <li><a href="https://www.deeplearning.ai/">DeepLearning.AI</a></li>
-                <li><a href="https://www.3blue1brown.com/#lessons">3Blue1Brown — Lessons</a></li>
-                <li><a href="https://www.skills.google/">Google Skills (Cloud Skills Boost)</a></li>
-                <li><a href="https://www.skills.google/catalog">Google Skills — Course Catalog</a></li>
-                <li><a href="https://cs229.stanford.edu/">Stanford CS229: Machine Learning (Course Site)</a></li>
-                <li><a href="https://aman.ai/">Aman's AI Journal (Aman.ai)</a></li>
-                <li><a href="https://d2l.ai/chapter_introduction/index.html">Dive into Deep Learning (D2L.ai)</a></li>
-                <li><a href="https://huggingface.co/learn/llm-course/chapter1/1">Hugging Face LLM Course</a></li>
-                <li><a href="https://www.computervision.zone/">Computer Vision Zone (CV Zone)</a></li>
-                <li><a href="https://ai.google/">Google AI</a></li>
-                <li><a href="https://pages.cs.wisc.edu/~dpage/cs760/">UW-Madison CS760: Machine Learning (Prof. David Page)</a></li>
-                <li><a href="https://pages.cs.wisc.edu/~fredsala/cs760/fall2021/schedule.html">UW-Madison CS760: Machine Learning (Prof. Fred Sala)</a></li>
-                <li><a href="https://ocw.mit.edu/courses/6-867-machine-learning-fall-2006/download/">MIT 6.867: Machine Learning (OpenCourseWare)</a></li>
-                <li><a href="https://ocw.mit.edu/search/">MIT OpenCourseWare — Course Search</a></li>
-                <li><a href="https://www.fast.ai/">fast.ai — Practical Deep Learning</a></li>
-                <li><a href="https://mlcourse.ai/book/index.html">mlcourse.ai — Open Machine Learning Course</a></li>
-                <li><a href="https://www.coursera.org/learn/stanford-statistics#about">Introduction to Statistics — Stanford (Coursera)</a></li>
-                <li><a href="https://www.khanacademy.org/math/linear-algebra">Linear Algebra — Khan Academy</a></li>
-                <li><a href="https://research.google/">Google Research</a></li>
-                <li><a href="https://enterprisedna.co/">Enterprise DNA — Power BI & Data Training</a></li>
-                <li><a href="https://mlflow.org/docs/latest/ml/tracking/quickstart/notebooks/tracking_quickstart/">MLflow Tracking Quickstart Docs</a></li>
+        <section class="resource-section" data-section-id="courses" data-group="courses">
+
+            <div class="section-header"><h2 id="courses">Courses & Platforms</h2><span class="section-count">24</span></div>
+            <ol class="link-grid-list two-column-list">
+                <li><a href="https://developers.google.com/machine-learning"><span class="link-index">01</span><span class="link-label">Google Machine Learning Education</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://skillbuilder.aws/products#machine-learning"><span class="link-index">02</span><span class="link-label">AWS Skill Builder — Machine Learning</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://www.kaggle.com/learn"><span class="link-index">03</span><span class="link-label">Kaggle Learn — Free Micro-Courses</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://www.deeplearning.ai/"><span class="link-index">04</span><span class="link-label">DeepLearning.AI</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://www.3blue1brown.com/#lessons"><span class="link-index">05</span><span class="link-label">3Blue1Brown — Lessons</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://www.skills.google/"><span class="link-index">06</span><span class="link-label">Google Skills (Cloud Skills Boost)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://www.skills.google/catalog"><span class="link-index">07</span><span class="link-label">Google Skills — Course Catalog</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://cs229.stanford.edu/"><span class="link-index">08</span><span class="link-label">Stanford CS229: Machine Learning (Course Site)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://aman.ai/"><span class="link-index">09</span><span class="link-label">Aman's AI Journal (Aman.ai)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://d2l.ai/chapter_introduction/index.html"><span class="link-index">10</span><span class="link-label">Dive into Deep Learning (D2L.ai)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://huggingface.co/learn/llm-course/chapter1/1"><span class="link-index">11</span><span class="link-label">Hugging Face LLM Course</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://www.computervision.zone/"><span class="link-index">12</span><span class="link-label">Computer Vision Zone (CV Zone)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://ai.google/"><span class="link-index">13</span><span class="link-label">Google AI</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://pages.cs.wisc.edu/~dpage/cs760/"><span class="link-index">14</span><span class="link-label">UW-Madison CS760: Machine Learning (Prof. David Page)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://pages.cs.wisc.edu/~fredsala/cs760/fall2021/schedule.html"><span class="link-index">15</span><span class="link-label">UW-Madison CS760: Machine Learning (Prof. Fred Sala)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://ocw.mit.edu/courses/6-867-machine-learning-fall-2006/download/"><span class="link-index">16</span><span class="link-label">MIT 6.867: Machine Learning (OpenCourseWare)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://ocw.mit.edu/search/"><span class="link-index">17</span><span class="link-label">MIT OpenCourseWare — Course Search</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://www.fast.ai/"><span class="link-index">18</span><span class="link-label">fast.ai — Practical Deep Learning</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://mlcourse.ai/book/index.html"><span class="link-index">19</span><span class="link-label">mlcourse.ai — Open Machine Learning Course</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://www.coursera.org/learn/stanford-statistics#about"><span class="link-index">20</span><span class="link-label">Introduction to Statistics — Stanford (Coursera)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://www.khanacademy.org/math/linear-algebra"><span class="link-index">21</span><span class="link-label">Linear Algebra — Khan Academy</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://research.google/"><span class="link-index">22</span><span class="link-label">Google Research</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://enterprisedna.co/"><span class="link-index">23</span><span class="link-label">Enterprise DNA — Power BI & Data Training</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://mlflow.org/docs/latest/ml/tracking/quickstart/notebooks/tracking_quickstart/"><span class="link-index">24</span><span class="link-label">MLflow Tracking Quickstart Docs</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
             </ol>
-        </section>
+        
+</section>
 
-        <section class="resource-section">
-            <h2 id="sql-practice">SQL & Coding Practice</h2>
+        <section class="resource-section" data-section-id="sql-practice" data-group="practice">
+
+            <div class="section-header"><h2 id="sql-practice">SQL & Coding Practice</h2><span class="section-count">33</span></div>
             <h3>Platforms</h3>
-            <ol class="two-column-list">
-                <li><a href="https://datalemur.com/questions?category=SQL">DataLemur — SQL Interview Questions</a></li>
-                <li><a href="https://platform.stratascratch.com/coding?code_type=1&order_field=difficulty&difficulties=1&job_positions=2&job_positions=3&job_positions=4">StrataScratch — SQL Coding Practice</a></li>
-                <li><a href="https://www.thoughtspot.com/sql-tutorial">ThoughtSpot (Mode) SQL Tutorial</a></li>
-                <li><a href="https://sqlzoo.net/wiki/SELECT_basics">SQLZoo — Interactive SQL Tutorial</a></li>
-                <li><a href="https://sqlbolt.com/">SQLBolt — Interactive SQL Lessons</a></li>
-                <li><a href="https://leetcode.com/studyplan/top-sql-50/">LeetCode — Top SQL 50 Study Plan</a></li>
-                <li><a href="https://www.deep-ml.com/">Deep-ML — Practice Machine Learning Problems</a></li>
-                <li><a href="https://neetcode.io/">NeetCode — Coding Interview Prep & DSA</a></li>
+            <ol class="link-grid-list two-column-list">
+                <li><a href="https://datalemur.com/questions?category=SQL"><span class="link-index">01</span><span class="link-label">DataLemur — SQL Interview Questions</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://platform.stratascratch.com/coding?code_type=1&order_field=difficulty&difficulties=1&job_positions=2&job_positions=3&job_positions=4"><span class="link-index">02</span><span class="link-label">StrataScratch — SQL Coding Practice</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://www.thoughtspot.com/sql-tutorial"><span class="link-index">03</span><span class="link-label">ThoughtSpot (Mode) SQL Tutorial</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://sqlzoo.net/wiki/SELECT_basics"><span class="link-index">04</span><span class="link-label">SQLZoo — Interactive SQL Tutorial</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://sqlbolt.com/"><span class="link-index">05</span><span class="link-label">SQLBolt — Interactive SQL Lessons</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://leetcode.com/studyplan/top-sql-50/"><span class="link-index">06</span><span class="link-label">LeetCode — Top SQL 50 Study Plan</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://www.deep-ml.com/"><span class="link-index">07</span><span class="link-label">Deep-ML — Practice Machine Learning Problems</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://neetcode.io/"><span class="link-index">08</span><span class="link-label">NeetCode — Coding Interview Prep & DSA</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
             </ol>
 
             <h4>LeetCode SQL Topics (Practice Links)</h4>
-            <ul>
+            <ul class="topic-list">
                 <li><strong>1. Data Retrieval:</strong> <a href="https://leetcode.com/problems/second-highest-salary/description/">Second Highest Salary</a> | <a href="https://leetcode.com/problems/employees-earning-more-than-their-managers/description/">Employees Earning More Than Their Managers</a> | <a href="https://leetcode.com/problems/rising-temperature/description/">Rising Temperature</a> | <a href="https://leetcode.com/problems/customers-who-never-order/description/">Customers Who Never Order</a></li>
                 <li><strong>2. Aggregations:</strong> <a href="https://leetcode.com/problems/product-sales-analysis-i/description/">Product Sales Analysis I</a> | <a href="https://leetcode.com/problems/average-selling-price/description/">Average Selling Price</a> | <a href="https://leetcode.com/problems/sales-analysis-i/description/">Sales Analysis I</a> | <a href="https://leetcode.com/problems/department-highest-salary/description/">Department Highest Salary</a> | <a href="https://leetcode.com/problems/recyclable-and-low-fat-products/description/">Recyclable and Low Fat Products</a></li>
                 <li><strong>3. Joins:</strong> <a href="https://leetcode.com/problems/combine-two-tables/description/">Combine Two Tables</a> | <a href="https://leetcode.com/problems/customers-who-never-order/description/">Customers Who Never Order (Join)</a> | <a href="https://leetcode.com/problems/rank-scores/description/">Rank Scores</a> | <a href="https://leetcode.com/problems/delete-duplicate-emails/description/">Delete Duplicate Emails</a></li>
@@ -589,169 +453,313 @@
                 <li><strong>5. Window Functions:</strong> <a href="https://leetcode.com/problems/rank-scores/description/">Rank Scores (Window)</a> | <a href="https://leetcode.com/problems/consecutive-available-seats/description/">Consecutive Available Seats</a> | <a href="https://leetcode.com/problems/game-play-analysis-iv/description/">Game Play Analysis IV</a> | <a href="https://leetcode.com/problems/game-play-analysis-iii/description/">Game Play Analysis III</a> | <a href="https://leetcode.com/problems/recyclable-and-low-fat-products/description/">Recyclable and Low Fat Products (Window)</a></li>
                 <li><strong>6. Filtering/Cleaning:</strong> <a href="https://leetcode.com/problems/delete-duplicate-emails/description/">Delete Duplicate Emails</a> | <a href="https://leetcode.com/problems/sales-analysis-iii/description/">Sales Analysis III</a> | <a href="https://leetcode.com/problems/sales-analysis-ii/description/">Sales Analysis II</a> | <a href="https://leetcode.com/problems/employee-bonus/description/">Employee Bonus (Filter)</a></li>
             </ul>
-        </section>
+        
+</section>
 
-        <section class="resource-section">
-            <h2 id="tools">Interactive Tools & Visualizers</h2>
+        <section class="resource-section" data-section-id="tools" data-group="practice">
+
+            <div class="section-header"><h2 id="tools">Interactive Tools & Visualizers</h2><span class="section-count">29</span></div>
             <h3>DSA & Code Visualizers</h3>
-            <ol class="two-column-list">
-                <li><a href="https://www.cs.usfca.edu/~galles/visualization/Algorithms.html">Data Structure Visualizations — USFCA</a></li>
-                <li><a href="https://csvistool.com/">CS 1332 Data Structures & Algorithms Visualizations (CSVisTool)</a></li>
-                <li><a href="https://visualgo.net/en">VisuAlgo — Data Structures & Algorithms Animations</a></li>
-                <li><a href="https://pandastutor.com/">Pandas Tutor — Python & Pandas Code Visualizer</a></li>
+            <ol class="link-grid-list two-column-list">
+                <li><a href="https://www.cs.usfca.edu/~galles/visualization/Algorithms.html"><span class="link-index">01</span><span class="link-label">Data Structure Visualizations — USFCA</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://csvistool.com/"><span class="link-index">02</span><span class="link-label">CS 1332 Data Structures & Algorithms Visualizations (CSVisTool)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://visualgo.net/en"><span class="link-index">03</span><span class="link-label">VisuAlgo — Data Structures & Algorithms Animations</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://pandastutor.com/"><span class="link-index">04</span><span class="link-label">Pandas Tutor — Python & Pandas Code Visualizer</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
             </ol>
 
             <h3>ML, Math & AI Visualizers</h3>
-            <ol class="two-column-list">
-                <li><a href="https://mlu-explain.github.io/">MLU-Explain — Visual Machine Learning Essays</a></li>
-                <li><a href="https://bbycroft.net/llm">LLM Visualization — Interactive Transformer Walkthrough (Bbycroft)</a></li>
-                <li><a href="https://ig.ft.com/generative-ai/">Generative AI Exists Because of the Transformer — Financial Times</a></li>
-                <li><a href="https://pair.withgoogle.com/explorables/">Google PAIR — AI Explorables</a></li>
-                <li><a href="https://seeing-theory.brown.edu/">Seeing Theory — Visual Probability & Statistics</a></li>
-                <li><a href="https://www.wolframalpha.com/">Wolfram|Alpha — Computational Intelligence</a></li>
-                <li><a href="https://www.geogebra.org/calculator">GeoGebra — Calculator Suite</a></li>
-                <li><a href="https://www.mathsisfun.com/data/probability.html">Probability — MathsIsFun</a></li>
-                <li><a href="https://betterexplained.com/articles/linear-algebra-guide/">An Intuitive Guide to Linear Algebra — BetterExplained</a></li>
-                <li><a href="https://www.gauthmath.com/">Gauth (Gauthmath) — AI Math Helper</a></li>
-                <li><a href="https://xaktly.com/XMathMain.html">Xaktly — Math & Physics Portal</a></li>
-                <li><a href="https://aman.ai/primers/math/">Aman.ai — Math Primer</a></li>
-                <li><a href="https://aman.ai/primers/ai/RAG/">Aman.ai — RAG Primer</a></li>
+            <ol class="link-grid-list two-column-list">
+                <li><a href="https://mlu-explain.github.io/"><span class="link-index">01</span><span class="link-label">MLU-Explain — Visual Machine Learning Essays</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://bbycroft.net/llm"><span class="link-index">02</span><span class="link-label">LLM Visualization — Interactive Transformer Walkthrough (Bbycroft)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://ig.ft.com/generative-ai/"><span class="link-index">03</span><span class="link-label">Generative AI Exists Because of the Transformer — Financial Times</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://pair.withgoogle.com/explorables/"><span class="link-index">04</span><span class="link-label">Google PAIR — AI Explorables</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://seeing-theory.brown.edu/"><span class="link-index">05</span><span class="link-label">Seeing Theory — Visual Probability & Statistics</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://www.wolframalpha.com/"><span class="link-index">06</span><span class="link-label">Wolfram|Alpha — Computational Intelligence</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://www.geogebra.org/calculator"><span class="link-index">07</span><span class="link-label">GeoGebra — Calculator Suite</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://www.mathsisfun.com/data/probability.html"><span class="link-index">08</span><span class="link-label">Probability — MathsIsFun</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://betterexplained.com/articles/linear-algebra-guide/"><span class="link-index">09</span><span class="link-label">An Intuitive Guide to Linear Algebra — BetterExplained</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://www.gauthmath.com/"><span class="link-index">10</span><span class="link-label">Gauth (Gauthmath) — AI Math Helper</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://xaktly.com/XMathMain.html"><span class="link-index">11</span><span class="link-label">Xaktly — Math & Physics Portal</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://aman.ai/primers/math/"><span class="link-index">12</span><span class="link-label">Aman.ai — Math Primer</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://aman.ai/primers/ai/RAG/"><span class="link-index">13</span><span class="link-label">Aman.ai — RAG Primer</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
             </ol>
 
             <h3>Data Visualization, BI & Domain Portals</h3>
-            <ol class="two-column-list">
-                <li><a href="https://informationisbeautiful.net/">Information is Beautiful — David McCandless</a></li>
-                <li><a href="https://pudding.cool/">The Pudding — Visual Data Journalism</a></li>
-                <li><a href="https://community.fabric.microsoft.com/t5/Data-Stories-Gallery/bd-p/DataStoriesGallery">Microsoft Fabric Data Stories Gallery</a></li>
-                <li><a href="https://www.biwiseanalytics.com/portfolio">BI Wise Analytics — Power BI Portfolio</a></li>
-                <li><a href="https://datachant.com/category/power-bi/">DataChant — Power BI Guides & Articles</a></li>
-                <li><a href="https://www.sqlbi.com/">SQLBI — DAX & Power BI Data Modeling</a></li>
-                <li><a href="https://datanerd.tech/">DataNerd.tech — Data Job Market Analytics</a></li>
-                <li><a href="https://www.microsoft.com/en-us/customers/search?sq=&ff=&p=0&so=story_publish_date+desc">Microsoft Customer Stories (Domain Knowledge)</a></li>
-                <li><a href="https://www.kaggle.com/code/ammaraahmad/machine-learning-essentials">Machine Learning Essentials Notebook (Kaggle)</a></li>
-                <li><a href="https://people.eecs.berkeley.edu/~russell/">Stuart Russell — UC Berkeley Homepage</a></li>
-                <li><a href="https://arcprize.org/">ARC Prize — Abstraction and Reasoning Corpus</a></li>
-                <li><a href="https://www.lesswrong.com/">LessWrong — Rationality & AI Alignment</a></li>
+            <ol class="link-grid-list two-column-list">
+                <li><a href="https://informationisbeautiful.net/"><span class="link-index">01</span><span class="link-label">Information is Beautiful — David McCandless</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://pudding.cool/"><span class="link-index">02</span><span class="link-label">The Pudding — Visual Data Journalism</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://community.fabric.microsoft.com/t5/Data-Stories-Gallery/bd-p/DataStoriesGallery"><span class="link-index">03</span><span class="link-label">Microsoft Fabric Data Stories Gallery</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://www.biwiseanalytics.com/portfolio"><span class="link-index">04</span><span class="link-label">BI Wise Analytics — Power BI Portfolio</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://datachant.com/category/power-bi/"><span class="link-index">05</span><span class="link-label">DataChant — Power BI Guides & Articles</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://www.sqlbi.com/"><span class="link-index">06</span><span class="link-label">SQLBI — DAX & Power BI Data Modeling</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://datanerd.tech/"><span class="link-index">07</span><span class="link-label">DataNerd.tech — Data Job Market Analytics</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://www.microsoft.com/en-us/customers/search?sq=&ff=&p=0&so=story_publish_date+desc"><span class="link-index">08</span><span class="link-label">Microsoft Customer Stories (Domain Knowledge)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://www.kaggle.com/code/ammaraahmad/machine-learning-essentials"><span class="link-index">09</span><span class="link-label">Machine Learning Essentials Notebook (Kaggle)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://people.eecs.berkeley.edu/~russell/"><span class="link-index">10</span><span class="link-label">Stuart Russell — UC Berkeley Homepage</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://arcprize.org/"><span class="link-index">11</span><span class="link-label">ARC Prize — Abstraction and Reasoning Corpus</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://www.lesswrong.com/"><span class="link-index">12</span><span class="link-label">LessWrong — Rationality & AI Alignment</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
             </ol>
-        </section>
+        
+</section>
 
-        <section class="resource-section">
-            <h2 id="blogs">Tech Blogs</h2>
-            <ul class="two-column-list">
-                <li><a href="https://lilianweng.github.io/">Lil'Log — Lilian Weng (AI & ML Blog)</a></li>
-                <li><a href="https://betterexplained.com/archives/">BetterExplained — Math & Intuition Archives</a></li>
-                <li><a href="https://towardsdatascience.com/">Towards Data Science</a></li>
-                <li><a href="https://www.analyticsvidhya.com/blog/">Analytics Vidhya — AI & Data Science Blog</a></li>
-                <li><a href="https://machinelearningmastery.com/">Machine Learning Mastery</a></li>
-                <li><a href="https://datasciencedojo.com/blog/">Data Science Dojo Blog</a></li>
-                <li><a href="https://www.databricks.com/blog/category/engineering">Databricks Engineering Blog</a></li>
-                <li><a href="https://research.google/blog/">Google Research Blog</a></li>
-                <li><a href="https://developer.nvidia.com/blog/">NVIDIA Technical Blog</a></li>
-                <li><a href="https://medium.com/airbnb-engineering/subpage/ai">Airbnb Engineering & Data Science — AI</a></li>
-                <li><a href="https://machinelearning.apple.com/">Apple Machine Learning Research</a></li>
-                <li><a href="https://stripe.com/guides/primer-on-machine-learning-for-fraud-protection">Stripe Radar Technical Guide: ML for Fraud Protection</a></li>
-                <li><a href="https://netflixtechblog.medium.com/recsysops-best-practices-for-operating-a-large-scale-recommender-system-95bbe195a841">Netflix TechBlog — RecSysOps: Recommender Systems</a></li>
-                <li><a href="https://www.uber.com/in/en/blog/engineering/">Uber Engineering Blog</a></li>
-                <li><a href="https://blog.x.com/en">X (Twitter) Engineering Blog</a></li>
-                <li><a href="https://medium.com/pinterest-engineering/advertiser-recommendation-systems-at-pinterest-ccb255fbde20">Pinterest Engineering — Advertiser Recommendation Systems</a></li>
-                <li><a href="https://ai.meta.com/blog/">Meta AI Blog</a></li>
-                <li><a href="https://careersatdoordash.com/engineering-blog/">DoorDash Engineering Blog</a></li>
-                <li><a href="https://www.mongodb.com/company/blog/channel/artificial-intelligence">MongoDB AI Blog</a></li>
-                <li><a href="https://aws.amazon.com/blogs/machine-learning/">AWS Machine Learning Blog</a></li>
-                <li><a href="https://engineering.atspotify.com/">Spotify Engineering Blog</a></li>
-                <li><a href="https://www.grammarly.com/blog/engineering/category/nlp-ml/">Grammarly Engineering Blog — NLP & ML</a></li>
+        <section class="resource-section" data-section-id="blogs" data-group="research">
+
+            <div class="section-header"><h2 id="blogs">Tech Blogs</h2><span class="section-count">22</span></div>
+            <ul class="link-grid-list two-column-list">
+                <li><a href="https://lilianweng.github.io/"><span class="link-index">01</span><span class="link-label">Lil'Log — Lilian Weng (AI & ML Blog)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://betterexplained.com/archives/"><span class="link-index">02</span><span class="link-label">BetterExplained — Math & Intuition Archives</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://towardsdatascience.com/"><span class="link-index">03</span><span class="link-label">Towards Data Science</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://www.analyticsvidhya.com/blog/"><span class="link-index">04</span><span class="link-label">Analytics Vidhya — AI & Data Science Blog</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://machinelearningmastery.com/"><span class="link-index">05</span><span class="link-label">Machine Learning Mastery</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://datasciencedojo.com/blog/"><span class="link-index">06</span><span class="link-label">Data Science Dojo Blog</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://www.databricks.com/blog/category/engineering"><span class="link-index">07</span><span class="link-label">Databricks Engineering Blog</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://research.google/blog/"><span class="link-index">08</span><span class="link-label">Google Research Blog</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://developer.nvidia.com/blog/"><span class="link-index">09</span><span class="link-label">NVIDIA Technical Blog</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://medium.com/airbnb-engineering/subpage/ai"><span class="link-index">10</span><span class="link-label">Airbnb Engineering & Data Science — AI</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://machinelearning.apple.com/"><span class="link-index">11</span><span class="link-label">Apple Machine Learning Research</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://stripe.com/guides/primer-on-machine-learning-for-fraud-protection"><span class="link-index">12</span><span class="link-label">Stripe Radar Technical Guide: ML for Fraud Protection</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://netflixtechblog.medium.com/recsysops-best-practices-for-operating-a-large-scale-recommender-system-95bbe195a841"><span class="link-index">13</span><span class="link-label">Netflix TechBlog — RecSysOps: Recommender Systems</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://www.uber.com/in/en/blog/engineering/"><span class="link-index">14</span><span class="link-label">Uber Engineering Blog</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://blog.x.com/en"><span class="link-index">15</span><span class="link-label">X (Twitter) Engineering Blog</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://medium.com/pinterest-engineering/advertiser-recommendation-systems-at-pinterest-ccb255fbde20"><span class="link-index">16</span><span class="link-label">Pinterest Engineering — Advertiser Recommendation Systems</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://ai.meta.com/blog/"><span class="link-index">17</span><span class="link-label">Meta AI Blog</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://careersatdoordash.com/engineering-blog/"><span class="link-index">18</span><span class="link-label">DoorDash Engineering Blog</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://www.mongodb.com/company/blog/channel/artificial-intelligence"><span class="link-index">19</span><span class="link-label">MongoDB AI Blog</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://aws.amazon.com/blogs/machine-learning/"><span class="link-index">20</span><span class="link-label">AWS Machine Learning Blog</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://engineering.atspotify.com/"><span class="link-index">21</span><span class="link-label">Spotify Engineering Blog</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://www.grammarly.com/blog/engineering/category/nlp-ml/"><span class="link-index">22</span><span class="link-label">Grammarly Engineering Blog — NLP & ML</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
             </ul>
-        </section>
+        
+</section>
 
-        <section class="resource-section">
-            <h2 id="career">Career & Interview Prep</h2>
+        <section class="resource-section" data-section-id="career" data-group="career">
+
+            <div class="section-header"><h2 id="career">Career & Interview Prep</h2><span class="section-count">17</span></div>
             <h3>Career & Job Search Guides</h3>
-            <ol class="two-column-list">
-                <li><a href="https://mega.nz/file/47Um1LbA#dbQbpy2tvNJMh6jh9l2hWPPSevA8-6dRuVxGjADPSVI">How to Build a Career in AI — Andrew Ng (PDF)</a></li>
-                <li><a href="https://mega.nz/file/V79EwBCQ#z39Veqc2xFcfc2pPUe1jVqQeNVAFqaKxrzyjz8ppIww">Data Science & ML Resume Template and Guide (DOCX)</a></li>
-                <li><a href="https://mega.nz/file/82UjGShR#E2PFY33gcQnRvsPHb-BGnB98CG6HsTIhp0cGa9_uvZ4">Harvard CV & Resume Guide (PDF)</a></li>
-                <li><a href="https://mega.nz/file/gjkgFZxC#l80PPMcnM_RtLiWEthX6BQwxUM-hty2zm96tQ0xa9bk">Resume Checklist (PDF)</a></li>
-                <li><a href="https://mega.nz/file/hqcR0AoB#5HA6aFt6MIfcLjKI7_ny3v5JoaNVRADY8oQS4nGBn2Q">Cold Emails for ML Experts (PDF)</a></li>
-                <li><a href="https://mega.nz/file/QuUH2LaL#VZi3jQJob1KRKcSAOG6KdZhO9GeOo3GZKwNITA1xIts">HR Outreach Email Templates (PDF)</a></li>
+            <ol class="link-grid-list two-column-list">
+                <li><a href="https://mega.nz/file/47Um1LbA#dbQbpy2tvNJMh6jh9l2hWPPSevA8-6dRuVxGjADPSVI"><span class="link-index">01</span><span class="link-label">How to Build a Career in AI — Andrew Ng (PDF)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://mega.nz/file/V79EwBCQ#z39Veqc2xFcfc2pPUe1jVqQeNVAFqaKxrzyjz8ppIww"><span class="link-index">02</span><span class="link-label">Data Science & ML Resume Template and Guide (DOCX)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://mega.nz/file/82UjGShR#E2PFY33gcQnRvsPHb-BGnB98CG6HsTIhp0cGa9_uvZ4"><span class="link-index">03</span><span class="link-label">Harvard CV & Resume Guide (PDF)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://mega.nz/file/gjkgFZxC#l80PPMcnM_RtLiWEthX6BQwxUM-hty2zm96tQ0xa9bk"><span class="link-index">04</span><span class="link-label">Resume Checklist (PDF)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://mega.nz/file/hqcR0AoB#5HA6aFt6MIfcLjKI7_ny3v5JoaNVRADY8oQS4nGBn2Q"><span class="link-index">05</span><span class="link-label">Cold Emails for ML Experts (PDF)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://mega.nz/file/QuUH2LaL#VZi3jQJob1KRKcSAOG6KdZhO9GeOo3GZKwNITA1xIts"><span class="link-index">06</span><span class="link-label">HR Outreach Email Templates (PDF)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
             </ol>
 
             <h3>Interview Tips & Resume Tools</h3>
-            <ol class="two-column-list">
-                <li><a href="https://www.google.com/about/careers/applications/interview-tips/">Interviewing at Google — Advice & Tips</a></li>
-                <li><a href="https://www.apple.com/careers/us/interview_tips.html">Apple Careers — Interview Tips</a></li>
-                <li><a href="https://www.lifeatspotify.com/start-your-journey/faq">Spotify Careers — Hiring FAQ & Interview Process</a></li>
-                <li><a href="https://www.salesforce.com/company/careers/culture/how-we-hire/">Salesforce — How We Hire & Interview Process</a></li>
-                <li><a href="https://jobs.uber.com/en/what-moves-us/how-we-hire/">Uber — How We Hire</a></li>
-                <li><a href="https://chromewebstore.google.com/detail/ai-interviewer-mir-by-mir/dlanhacghegnnloapoliciamiiabbepo?hl=en-US&ref=producthunt">AI Interviewer MIR by MirWork (Chrome Web Store)</a></li>
-                <li><a href="https://github.com/youssefHosni/Data-Science-Interview-Questions-Answers">Data Science Interview Questions & Answers (GitHub)</a></li>
-                <li><a href="https://resume.io/">Resume.io — Resume Builder</a></li>
-                <li><a href="https://app.rezi.ai/dashboard/resumes">Rezi.ai — AI Resume Builder</a></li>
-                <li><a href="https://app.skillsyncer.com/auth/login">SkillSyncer — Resume Keyword & ATS Matcher</a></li>
-                <li><a href="https://jobsolv.com/">Jobsolv — Resume Readiness & Job Matching</a></li>
+            <ol class="link-grid-list two-column-list">
+                <li><a href="https://www.google.com/about/careers/applications/interview-tips/"><span class="link-index">01</span><span class="link-label">Interviewing at Google — Advice & Tips</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://www.apple.com/careers/us/interview_tips.html"><span class="link-index">02</span><span class="link-label">Apple Careers — Interview Tips</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://www.lifeatspotify.com/start-your-journey/faq"><span class="link-index">03</span><span class="link-label">Spotify Careers — Hiring FAQ & Interview Process</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://www.salesforce.com/company/careers/culture/how-we-hire/"><span class="link-index">04</span><span class="link-label">Salesforce — How We Hire & Interview Process</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://jobs.uber.com/en/what-moves-us/how-we-hire/"><span class="link-index">05</span><span class="link-label">Uber — How We Hire</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://chromewebstore.google.com/detail/ai-interviewer-mir-by-mir/dlanhacghegnnloapoliciamiiabbepo?hl=en-US&ref=producthunt"><span class="link-index">06</span><span class="link-label">AI Interviewer MIR by MirWork (Chrome Web Store)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://github.com/youssefHosni/Data-Science-Interview-Questions-Answers"><span class="link-index">07</span><span class="link-label">Data Science Interview Questions & Answers (GitHub)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://resume.io/"><span class="link-index">08</span><span class="link-label">Resume.io — Resume Builder</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://app.rezi.ai/dashboard/resumes"><span class="link-index">09</span><span class="link-label">Rezi.ai — AI Resume Builder</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://app.skillsyncer.com/auth/login"><span class="link-index">10</span><span class="link-label">SkillSyncer — Resume Keyword & ATS Matcher</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://jobsolv.com/"><span class="link-index">11</span><span class="link-label">Jobsolv — Resume Readiness & Job Matching</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
             </ol>
-        </section>
+        
+</section>
 
-        <section class="resource-section">
-            <h2 id="jobs">Job Boards</h2>
-            <ul class="three-column-list">
-                <li><a href="https://www.aijobs.com/">AIJobs.com — AI Jobs</a></li>
-                <li><a href="https://www.moaijobs.com/">MoAIJobs — AI & ML Jobs</a></li>
-                <li><a href="https://www.dataanalyst.com/">DataAnalyst.com — Data Analyst Jobs</a></li>
-                <li><a href="https://datajobs.com/">DataJobs — Data Science & Analytics</a></li>
-                <li><a href="https://findadatajob.com/">FindADataJob — Data Analyst Jobs</a></li>
-                <li><a href="https://www.harnham.com/">Harnham — Data & AI Recruitment</a></li>
-                <li><a href="https://burtchworks.com/job-seekers">Burtch Works — Data Science Recruiting</a></li>
-                <li><a href="https://www.levels.fyi/">Levels.fyi — Salaries & Career Tools</a></li>
-                <li><a href="https://layoffs.fyi/">Layoffs.fyi — Tech Layoff Tracker</a></li>
-                <li><a href="https://github.com/SimplifyJobs/Summer2027-Internships">SimplifyJobs — Tech & Data Internships (GitHub)</a></li>
-                <li><a href="https://simplify.jobs/">Simplify.jobs — AI Job Search</a></li>
-                <li><a href="https://jobright.ai/jobs/recommend">Jobright AI — Job Recommendations</a></li>
-                <li><a href="https://www.froghire.ai/">FrogHire (formerly F1 Hire)</a></li>
-                <li><a href="https://www.wonsulting.com/jobboardai">Wonsulting JobBoardAI</a></li>
-                <li><a href="https://usemassive.com/">Massive — AI Job Search & Data</a></li>
-                <li><a href="https://joinhandshake.com/">Handshake — Student & Early Career Jobs</a></li>
-                <li><a href="https://wellfound.com/">Wellfound (AngelList) — Startup Jobs</a></li>
-                <li><a href="https://unstop.com/">Unstop — Competitions & Internships</a></li>
-                <li><a href="https://www.herkey.com/">HerKey — Career Platform for Women</a></li>
-                <li><a href="https://remotive.com/">Remotive — Remote Tech Jobs</a></li>
-                <li><a href="https://weworkremotely.com/">We Work Remotely — Remote Jobs</a></li>
-                <li><a href="https://justremote.co/">JustRemote — Remote Jobs</a></li>
-                <li><a href="https://remoteok.com/">RemoteOK — Remote Tech Jobs</a></li>
-                <li><a href="https://www.workingnomads.com/jobs">Working Nomads — Remote Jobs</a></li>
-                <li><a href="https://himalayas.app/">Himalayas — Remote Job Board</a></li>
-                <li><a href="https://contra.com/?userType=independent">Contra — Independent & Freelance Network</a></li>
-                <li><a href="https://www.toptal.com/">Toptal — Freelance Talent Network</a></li>
-                <li><a href="https://hubstafftalent.net/">Hubstaff Talent — Remote Freelancers</a></li>
-                <li><a href="https://solidgigs.com/">SolidGigs — Freelance Job Leads</a></li>
-                <li><a href="https://authenticjobs.com/">Authentic Jobs — Tech & Creative Jobs</a></li>
-                <li><a href="https://www.themuse.com/">The Muse — Career Advice & Jobs</a></li>
-                <li><a href="https://www.glassdoor.co.in/Job/index.htm">Glassdoor Jobs</a></li>
-                <li><a href="https://www.ziprecruiter.in/">ZipRecruiter</a></li>
-                <li><a href="https://www.foundit.in/">Foundit — Job Portal</a></li>
-                <li><a href="https://notify.careers/">Notify.careers — Job Alerts</a></li>
-                <li><a href="https://www.talentefinder.com/en/tinder-for-jobs">TalenteFinder — Swipe-Based Job Matching</a></li>
-                <li><a href="https://www.skillsire.com/">Skillsire — AI Job Search</a></li>
+        <section class="resource-section" data-section-id="jobs" data-group="career">
+
+            <div class="section-header"><h2 id="jobs">Job Boards</h2><span class="section-count">37</span></div>
+            <ul class="link-grid-list three-column-list">
+                <li><a href="https://www.aijobs.com/"><span class="link-index">01</span><span class="link-label">AIJobs.com — AI Jobs</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://www.moaijobs.com/"><span class="link-index">02</span><span class="link-label">MoAIJobs — AI & ML Jobs</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://www.dataanalyst.com/"><span class="link-index">03</span><span class="link-label">DataAnalyst.com — Data Analyst Jobs</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://datajobs.com/"><span class="link-index">04</span><span class="link-label">DataJobs — Data Science & Analytics</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://findadatajob.com/"><span class="link-index">05</span><span class="link-label">FindADataJob — Data Analyst Jobs</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://www.harnham.com/"><span class="link-index">06</span><span class="link-label">Harnham — Data & AI Recruitment</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://burtchworks.com/job-seekers"><span class="link-index">07</span><span class="link-label">Burtch Works — Data Science Recruiting</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://www.levels.fyi/"><span class="link-index">08</span><span class="link-label">Levels.fyi — Salaries & Career Tools</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://layoffs.fyi/"><span class="link-index">09</span><span class="link-label">Layoffs.fyi — Tech Layoff Tracker</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://github.com/SimplifyJobs/Summer2027-Internships"><span class="link-index">10</span><span class="link-label">SimplifyJobs — Tech & Data Internships (GitHub)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://simplify.jobs/"><span class="link-index">11</span><span class="link-label">Simplify.jobs — AI Job Search</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://jobright.ai/jobs/recommend"><span class="link-index">12</span><span class="link-label">Jobright AI — Job Recommendations</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://www.froghire.ai/"><span class="link-index">13</span><span class="link-label">FrogHire (formerly F1 Hire)</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://www.wonsulting.com/jobboardai"><span class="link-index">14</span><span class="link-label">Wonsulting JobBoardAI</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://usemassive.com/"><span class="link-index">15</span><span class="link-label">Massive — AI Job Search & Data</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://joinhandshake.com/"><span class="link-index">16</span><span class="link-label">Handshake — Student & Early Career Jobs</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://wellfound.com/"><span class="link-index">17</span><span class="link-label">Wellfound (AngelList) — Startup Jobs</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://unstop.com/"><span class="link-index">18</span><span class="link-label">Unstop — Competitions & Internships</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://www.herkey.com/"><span class="link-index">19</span><span class="link-label">HerKey — Career Platform for Women</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://remotive.com/"><span class="link-index">20</span><span class="link-label">Remotive — Remote Tech Jobs</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://weworkremotely.com/"><span class="link-index">21</span><span class="link-label">We Work Remotely — Remote Jobs</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://justremote.co/"><span class="link-index">22</span><span class="link-label">JustRemote — Remote Jobs</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://remoteok.com/"><span class="link-index">23</span><span class="link-label">RemoteOK — Remote Tech Jobs</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://www.workingnomads.com/jobs"><span class="link-index">24</span><span class="link-label">Working Nomads — Remote Jobs</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://himalayas.app/"><span class="link-index">25</span><span class="link-label">Himalayas — Remote Job Board</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://contra.com/?userType=independent"><span class="link-index">26</span><span class="link-label">Contra — Independent & Freelance Network</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://www.toptal.com/"><span class="link-index">27</span><span class="link-label">Toptal — Freelance Talent Network</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://hubstafftalent.net/"><span class="link-index">28</span><span class="link-label">Hubstaff Talent — Remote Freelancers</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://solidgigs.com/"><span class="link-index">29</span><span class="link-label">SolidGigs — Freelance Job Leads</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://authenticjobs.com/"><span class="link-index">30</span><span class="link-label">Authentic Jobs — Tech & Creative Jobs</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://www.themuse.com/"><span class="link-index">31</span><span class="link-label">The Muse — Career Advice & Jobs</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://www.glassdoor.co.in/Job/index.htm"><span class="link-index">32</span><span class="link-label">Glassdoor Jobs</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://www.ziprecruiter.in/"><span class="link-index">33</span><span class="link-label">ZipRecruiter</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://www.foundit.in/"><span class="link-index">34</span><span class="link-label">Foundit — Job Portal</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://notify.careers/"><span class="link-index">35</span><span class="link-label">Notify.careers — Job Alerts</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://www.talentefinder.com/en/tinder-for-jobs"><span class="link-index">36</span><span class="link-label">TalenteFinder — Swipe-Based Job Matching</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://www.skillsire.com/"><span class="link-index">37</span><span class="link-label">Skillsire — AI Job Search</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
             </ul>
-        </section>
+        
+</section>
+        </main>
+      </div>
     </div>
+  </section>
 
-    <a href="#top" class="back-to-top" id="back-to-top" aria-label="Back to top">↑ Top</a>
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="column site-footer-inner">
+      <span class="rivet rivet-tl" aria-hidden="true"></span>
+      <span class="rivet rivet-tr" aria-hidden="true"></span>
+      <div class="footer-meta">
+        <span class="footer-title">Data &amp; ML Resources</span>
+      </div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="#top">Back to top</a>
+        <a href="guide.html">Interview Guide</a>
+        <a href="#roadmaps">Roadmaps</a>
+        <a href="#papers">Papers</a>
+        <a href="#jobs">Job Boards</a>
+      </nav>
+    </div>
+  </footer>
 
-    <!-- Script to open external links in a new tab and toggle back-to-top -->
-    <script>
-        document.querySelectorAll('a').forEach(link => {
-            let href = link.getAttribute('href');
-            if (href && href.startsWith('http')) {
-                link.setAttribute('target', '_blank');
-                link.setAttribute('rel', 'noopener noreferrer');
+  <a href="#top" class="back-to-top press" id="back-to-top" data-glass-host data-glass-material="clear" aria-label="Back to top">↑ Top</a>
+
+  <script src="liquid-glass.js" defer></script>
+  <script>
+    (function () {
+      // External links open in a new tab
+      document.querySelectorAll('a').forEach(function (link) {
+        var href = link.getAttribute('href');
+        if (href && href.startsWith('http')) {
+          link.setAttribute('target', '_blank');
+          link.setAttribute('rel', 'noopener noreferrer');
+        }
+      });
+
+      var backToTop = document.getElementById('back-to-top');
+      window.addEventListener('scroll', function () {
+        if (backToTop) backToTop.classList.toggle('visible', window.scrollY > 300);
+      }, { passive: true });
+
+      // Filtering & live search
+      var searchInput = document.getElementById('resource-search');
+      var clearBtn = document.getElementById('search-clear');
+      var kbdHint = document.getElementById('search-kbd');
+      var statusEl = document.getElementById('filter-status');
+      var emptyState = document.getElementById('empty-state');
+      var segGroup = document.querySelector('[data-segmented]');
+      var filterButtons = Array.prototype.slice.call(document.querySelectorAll('[data-filter]'));
+      var sections = Array.prototype.slice.call(document.querySelectorAll('.resource-section'));
+      var activeFilter = 'all';
+
+      function applyFilters() {
+        var q = (searchInput ? searchInput.value : '').trim().toLowerCase();
+        if (clearBtn) clearBtn.classList.toggle('visible', q.length > 0);
+        if (kbdHint) kbdHint.style.display = q.length > 0 ? 'none' : '';
+
+        var visibleLinks = 0;
+        var visibleSections = 0;
+
+        sections.forEach(function (sec) {
+          var groupMatch = activeFilter === 'all' || sec.dataset.group === activeFilter;
+          if (!groupMatch) {
+            sec.classList.add('is-hidden');
+            return;
+          }
+
+          var sectionVisibleItems = 0;
+          var lists = sec.querySelectorAll('ol, ul');
+          lists.forEach(function (list) {
+            var listItems = Array.prototype.slice.call(list.children);
+            var listVisible = 0;
+            listItems.forEach(function (li) {
+              var text = li.textContent.toLowerCase();
+              var match = !q || text.indexOf(q) !== -1;
+              li.classList.toggle('is-hidden', !match);
+              if (match) {
+                listVisible += 1;
+                sectionVisibleItems += 1;
+                visibleLinks += (li.querySelectorAll('a').length || 1);
+              }
+            });
+            list.classList.toggle('is-hidden', listVisible === 0);
+            // Hide preceding heading if its list is empty
+            var prev = list.previousElementSibling;
+            if (prev && (prev.tagName === 'H3' || prev.tagName === 'H4')) {
+              prev.classList.toggle('is-hidden', listVisible === 0);
             }
+          });
+
+          sec.classList.toggle('is-hidden', sectionVisibleItems === 0);
+          if (sectionVisibleItems > 0) visibleSections += 1;
         });
 
-        const backToTop = document.getElementById('back-to-top');
-        window.addEventListener('scroll', () => {
-            backToTop.classList.toggle('visible', window.scrollY > 300);
-        }, { passive: true });
-    </script>
-</body>
+        if (statusEl) {
+          statusEl.textContent = String(visibleLinks);
+        }
+        if (emptyState) {
+          emptyState.classList.toggle('visible', visibleSections === 0);
+        }
+        if (window.LiquidGlass) window.LiquidGlass.invalidateAll();
+      }
 
+      filterButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeFilter = btn.dataset.filter || 'all';
+          filterButtons.forEach(function (b) {
+            b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+          });
+          if (segGroup) segGroup.dispatchEvent(new CustomEvent('segmented:update'));
+          applyFilters();
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', applyFilters);
+      }
+      if (clearBtn && searchInput) {
+        clearBtn.addEventListener('click', function () {
+          searchInput.value = '';
+          searchInput.focus();
+          applyFilters();
+        });
+      }
+
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === '/' && document.activeElement !== searchInput && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k')) {
+          e.preventDefault();
+          if (searchInput) searchInput.focus();
+        } else if (e.key === 'Escape' && document.activeElement === searchInput) {
+          searchInput.value = '';
+          searchInput.blur();
+          applyFilters();
+        }
+      });
+
+      // Scroll-spy for sidebar
+      var spyLinks = Array.prototype.slice.call(document.querySelectorAll('[data-spy-link]'));
+      var headings = spyLinks.map(function (a) { return document.getElementById(a.dataset.spyLink); }).filter(Boolean);
+      if ('IntersectionObserver' in window && headings.length) {
+        var obs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              var id = entry.target.id;
+              spyLinks.forEach(function (a) {
+                a.classList.toggle('active', a.dataset.spyLink === id);
+              });
+            }
+          });
+        }, { rootMargin: '-20% 0px -70% 0px' });
+        headings.forEach(function (h) { obs.observe(h); });
+      }
+    })();
+  </script>
+</body>
 </html>

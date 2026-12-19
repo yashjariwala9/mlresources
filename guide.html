@@ -1,246 +1,162 @@
 <!DOCTYPE html>
 <html lang="en">
-   <head>
-      <meta charset="UTF-8">
-      <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <title>Interview Guide & Tips</title>
-      <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><line x1='4' y1='5' x2='12' y2='3' stroke='%234fc3f7' stroke-width='1.6' stroke-linecap='round'/><line x1='4' y1='5' x2='12' y2='12' stroke='%234fc3f7' stroke-width='1.6' stroke-linecap='round'/><line x1='4' y1='12' x2='12' y2='3' stroke='%234fc3f7' stroke-width='1.6' stroke-linecap='round'/><line x1='4' y1='12' x2='12' y2='12' stroke='%234fc3f7' stroke-width='1.6' stroke-linecap='round'/><line x1='4' y1='12' x2='12' y2='21' stroke='%234fc3f7' stroke-width='1.6' stroke-linecap='round'/><line x1='4' y1='19' x2='12' y2='12' stroke='%234fc3f7' stroke-width='1.6' stroke-linecap='round'/><line x1='4' y1='19' x2='12' y2='21' stroke='%234fc3f7' stroke-width='1.6' stroke-linecap='round'/><line x1='12' y1='3' x2='20' y2='7' stroke='%234fc3f7' stroke-width='1.6' stroke-linecap='round'/><line x1='12' y1='12' x2='20' y2='7' stroke='%234fc3f7' stroke-width='1.6' stroke-linecap='round'/><line x1='12' y1='12' x2='20' y2='17' stroke='%234fc3f7' stroke-width='1.6' stroke-linecap='round'/><line x1='12' y1='21' x2='20' y2='17' stroke='%234fc3f7' stroke-width='1.6' stroke-linecap='round'/><circle cx='4' cy='5' r='2.5' fill='%234fc3f7'/><circle cx='4' cy='12' r='2.5' fill='%234fc3f7'/><circle cx='4' cy='19' r='2.5' fill='%234fc3f7'/><circle cx='12' cy='3' r='2.5' fill='%234fc3f7'/><circle cx='12' cy='12' r='2.5' fill='%234fc3f7'/><circle cx='12' cy='21' r='2.5' fill='%234fc3f7'/><circle cx='20' cy='7' r='2.5' fill='%234fc3f7'/><circle cx='20' cy='17' r='2.5' fill='%234fc3f7'/></svg>">
-      <link rel="preconnect" href="https://fonts.googleapis.com">
-      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-      <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-      <style>
-         :root {
-            --bg-primary: #0a0a0a;
-            --bg-secondary: #1a1a1a;
-            --bg-tertiary: #242424;
-            --text-primary: #e5e5e5;
-            --text-secondary: #b0b0b0;
-            --text-accent: #4fc3f7;
-            --border-color: #333;
-            --link-color: #4fc3f7;
-            --link-visited: #81c784;
-            --code-bg: #2d2d2d;
-            --table-border: #444;
-         }
-         
-         * {
-            box-sizing: border-box;
-            scroll-behavior: smooth;
-         }
-         
-         body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            font-size: 16px;
-            font-weight: 400;
-            line-height: 1.6;
-            color: var(--text-primary);
-            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
-            background-attachment: fixed;
-            max-width: 950px;
-            margin: 0 auto;
-            padding: 2rem 1.5rem;
-            min-height: 100vh;
-         }
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fbfbfc">
+  <title>Interview Guide &amp; Tips</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cal+Sans&family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>(function(){try{var t=localStorage.getItem("lg-theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);document.documentElement.style.colorScheme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",t==="dark"?"#08090a":"#fbfbfc");if(sessionStorage.getItem("lg-entered"))document.documentElement.setAttribute("data-entered","")}catch(e){}})()</script>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .theme-sun { display: block; }
+    .theme-moon { display: none; }
+    [data-theme='dark'] .theme-sun { display: none; }
+    [data-theme='dark'] .theme-moon { display: block; }
+  </style>
+</head>
+<body id="top">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="column site-header-inner">
+      <a href="index.html" class="brand-link">
+        <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" width="18" height="18" aria-hidden="true">
+  <line x1="4" y1="5" x2="12" y2="3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.65"/>
+  <line x1="4" y1="5" x2="12" y2="12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.65"/>
+  <line x1="4" y1="12" x2="12" y2="3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.65"/>
+  <line x1="4" y1="12" x2="12" y2="12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.65"/>
+  <line x1="4" y1="12" x2="12" y2="21" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.65"/>
+  <line x1="4" y1="19" x2="12" y2="12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.65"/>
+  <line x1="4" y1="19" x2="12" y2="21" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.65"/>
+  <line x1="12" y1="3" x2="20" y2="7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.65"/>
+  <line x1="12" y1="12" x2="20" y2="7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.65"/>
+  <line x1="12" y1="12" x2="20" y2="17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.65"/>
+  <line x1="12" y1="21" x2="20" y2="17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.65"/>
+  <circle cx="4" cy="5" r="2.2" fill="currentColor"/>
+  <circle cx="4" cy="12" r="2.2" fill="currentColor"/>
+  <circle cx="4" cy="19" r="2.2" fill="currentColor"/>
+  <circle cx="12" cy="3" r="2.2" fill="currentColor"/>
+  <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
+  <circle cx="12" cy="21" r="2.2" fill="currentColor"/>
+  <circle cx="20" cy="7" r="2.2" fill="currentColor"/>
+  <circle cx="20" cy="17" r="2.2" fill="currentColor"/>
+</svg></span>
+        <span class="brand-title">Data &amp; ML Resources</span>
+      </a>
 
-         .toc {
-            background: var(--bg-tertiary);
-            padding: 1.5rem;
-            border-radius: 8px;
-            margin-bottom: 3rem;
-            border: 1px solid var(--border-color);
-         }
-
-         .toc h3 {
-            margin-top: 0;
-            font-size: 1.2rem;
-            color: var(--text-accent);
-         }
-
-         .toc ul {
-            columns: 2;
-            column-gap: 2rem;
-            list-style-type: none;
-            padding: 0;
-            margin: 0;
-         }
-
-         .toc li {
-            margin-bottom: 0.5rem;
-         }
-
-         h1, h2, h3, h4, h5, h6 {
-            font-family: 'Inter', sans-serif;
-            font-weight: 600;
-            margin-top: 2.5rem;
-            margin-bottom: 1rem;
-            color: var(--text-primary);
-            letter-spacing: -0.02em;
-         }
-         
-         h1 { font-size: 2.2rem; font-weight: 700; text-align: center; margin-bottom: 2rem; }
-         h2 { font-size: 1.8rem; border-bottom: 2px solid var(--border-color); padding-bottom: 0.5rem; padding-top: 1rem; color: var(--text-primary);}
-         h3 { font-size: 1.4rem; color: var(--text-accent); margin-top: 2rem;}
-         h4 { font-size: 1.1rem; color: #fff; margin-top: 1.5rem; }
-         
-         hr {
-            border: none;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, var(--border-color), transparent);
-            margin: 2.5rem 0;
-         }
-         
-         a {
-            color: var(--link-color);
-            text-decoration: none;
-            font-weight: 500;
-            transition: all 0.2s ease;
-            border-bottom: 1px solid transparent;
-            word-break: break-word;
-         }
-         
-         a:hover {
-            color: var(--text-accent);
-            border-bottom-color: var(--link-color);
-            text-shadow: 0 0 8px rgba(79, 195, 247, 0.3);
-         }
-         
-         a:visited { color: var(--link-visited); }
-         
-         p, li {
-            margin-bottom: 0.75rem;
-            color: var(--text-primary);
-         }
-         
-         ol, ul {
-            padding-left: 1.8rem;
-            margin-bottom: 1.5rem;
-         }
-
-         ol li::marker, ul li::marker {
-            color: var(--text-secondary);
-         }
-
-         .two-column-list {
-            columns: 2;
-            column-gap: 3rem;
-         }
-
-         .two-column-list li {
-            break-inside: avoid-column;
-         }
-
-         .three-column-list {
-            columns: 3;
-            column-gap: 2rem;
-         }
-
-         .three-column-list li {
-            break-inside: avoid-column;
-         }
-         
-         pre, code {
-            font-family: 'Fira Code', 'Consolas', 'Monaco', monospace;
-            font-size: 0.9em;
-            background: var(--code-bg);
-            padding: 0.2rem 0.4rem;
-            border-radius: 6px;
-            border: 1px solid var(--border-color);
-         }
-         
-         ::-webkit-scrollbar { width: 8px; }
-         ::-webkit-scrollbar-track { background: var(--bg-secondary); }
-         ::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 4px; }
-         ::-webkit-scrollbar-thumb:hover { background: var(--link-color); }
-         
-         @media (max-width: 768px) {
-            body { padding: 1.5rem 1rem; }
-            h1 { font-size: 1.8rem; }
-            h2 { font-size: 1.5rem; }
-            h3 { font-size: 1.2rem; }
-            .two-column-list, .three-column-list, .toc ul { columns: 1; }
-         }
-
-	.nav-bar {
-            background: var(--bg-tertiary);
-            padding: 1rem;
-            border-radius: 8px;
-            margin-bottom: 2rem;
-            border: 1px solid var(--border-color);
-            display: flex;
-            gap: 2rem;
-            justify-content: center;
-         }
-         
-         .nav-bar a {
-            font-size: 1.1rem;
-            font-weight: 600;
-            color: var(--text-primary);
-         }
-         
-         .nav-bar a.active {
-            color: var(--text-accent);
-            border-bottom: 2px solid var(--text-accent);
-         }
-
-         .back-to-top {
-            position: fixed;
-            right: 1.5rem;
-            bottom: 1.5rem;
-            background: var(--bg-tertiary);
-            color: var(--text-accent);
-            border: 1px solid var(--border-color);
-            border-radius: 6px;
-            padding: 0.45rem 0.8rem;
-            font-size: 0.9rem;
-            font-weight: 600;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.2s ease, border-color 0.2s ease;
-         }
-
-         .back-to-top:visited {
-            color: var(--text-accent);
-         }
-
-         .back-to-top.visible {
-            opacity: 1;
-            pointer-events: auto;
-         }
-
-         .back-to-top:hover {
-            border-color: var(--text-accent);
-         }
-      </style>
-   </head>
-   <body id="top">
-	<!-- NAVIGATION BAR -->
-      <nav class="nav-bar">
-         <a href="index.html">Resources</a>
-         <a href="guide.html" class="active">Interview Guide</a>
+      <nav class="dock" aria-label="Primary" data-glass-dock>
+        <span class="dock-highlight" data-dock-highlight aria-hidden="true"></span>
+        <a href="index.html" class="dock-item" data-dock-item>Resources</a>
+        <a href="guide.html" class="dock-item active" data-dock-item aria-current="page">Interview Guide</a>
       </nav>
-      <h1>Interview Guide & Tips</h1>
 
-      <!-- Table of Contents -->
-      <div class="toc">
-         <h3>Table of Contents</h3>
-         <ul>
-            <li><a href="#behavioral">Recruiter and Behavioral Round</a></li>
-            <li><a href="#leadership-principles">The 16 Leadership Principles & Sample Questions</a></li>
-            <li><a href="#python">Python</a></li>
-            <li><a href="#sql">SQL</a></li>
-            <li><a href="#data-warehouse">Data Warehouse</a></li>
-            <li><a href="#power-bi">Power BI</a></li>
-            <li><a href="#product-sense">Product Sense and Case Studies</a></li>
-            <li><a href="#ab-testing">A/B Testing and Experimentation</a></li>
-            <li><a href="#ml-tips">ML Tips</a></li>
-         </ul>
+      <div class="header-actions">
+        <button type="button" class="glass-btn glass-btn--icon press" data-glass-host data-glass-material="clear" data-theme-toggle aria-label="Toggle color theme" title="Toggle theme">
+  <svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+  <svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+</button>
       </div>
+    </div>
+  </header>
 
-      <h2 id="behavioral">Recruiter and Behavioral Round</h2>
+  <!-- Hero Stage -->
+  <section class="relative">
+    <div class="column hero-stage">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <h1 class="hero-title enter" style="--d: 0.08s">Interview Guide &amp; Tips</h1>
+
+        <div class="hero-controls enter" style="--d: 0.16s">
+          <div class="search-row">
+            <div class="glass-search-wrap" data-glass-host data-glass-material="clear" data-glass-swell="false" data-glass-pull="false">
+              <svg class="glass-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input id="guide-search" class="glass-search-input" type="search" placeholder="Search..." aria-label="Search interview guide" autocomplete="off">
+              <span class="search-kbd" id="search-kbd" aria-hidden="true">/</span>
+              <button type="button" id="search-clear" class="search-clear" aria-label="Clear search">&times;</button>
+            </div>
+            <a href="index.html" class="glass-btn glass-btn--lg glass-btn--tinted press" data-glass-host data-glass-material="tinted">
+              ← Resources
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filter Band -->
+  <section class="frame-section">
+    <div class="column filter-band">
+      <span class="rivet rivet-tl" aria-hidden="true"></span>
+      <span class="rivet rivet-tr" aria-hidden="true"></span>
+      <div class="segmented" role="group" aria-label="Filter guide modules" data-segmented>
+        <span class="segmented-lens" data-segmented-lens aria-hidden="true"></span>
+        <button type="button" class="segmented-item" data-segmented-item data-filter="all" aria-pressed="true">All Modules</button>
+        <button type="button" class="segmented-item" data-segmented-item data-filter="behavioral" aria-pressed="false">Behavioral &amp; LPs</button>
+        <button type="button" class="segmented-item" data-segmented-item data-filter="coding" aria-pressed="false">Python &amp; SQL</button>
+        <button type="button" class="segmented-item" data-segmented-item data-filter="bi" aria-pressed="false">Warehouse &amp; BI</button>
+        <button type="button" class="segmented-item" data-segmented-item data-filter="product" aria-pressed="false">Product &amp; A/B</button>
+        <button type="button" class="segmented-item" data-segmented-item data-filter="ml" aria-pressed="false">ML Tips</button>
+      </div>
+      <div style="display:flex;align-items:center;gap:0.75rem;">
+        <button type="button" id="toggle-lps" class="glass-btn press" data-glass-host data-glass-material="clear" style="height:2rem;padding-inline:0.85rem;font-size:0.75rem;">Collapse LPs</button>
+        <span class="filter-meta" id="filter-status">9</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Docs Shell -->
+  <section class="frame-section">
+    <div class="column">
+      <span class="rivet rivet-tl" aria-hidden="true"></span>
+      <span class="rivet rivet-tr" aria-hidden="true"></span>
+
+      <nav class="mobile-toc" aria-label="Jump to section">
+        <a href="#behavioral" class="mobile-toc-pill">Recruiter and Behavioral Round</a>
+        <a href="#leadership-principles" class="mobile-toc-pill">The 16 Leadership Principles & Sample Questions</a>
+        <a href="#python" class="mobile-toc-pill">Python</a>
+        <a href="#sql" class="mobile-toc-pill">SQL</a>
+        <a href="#data-warehouse" class="mobile-toc-pill">Data Warehouse</a>
+        <a href="#power-bi" class="mobile-toc-pill">Power BI</a>
+        <a href="#product-sense" class="mobile-toc-pill">Product Sense and Case Studies</a>
+        <a href="#ab-testing" class="mobile-toc-pill">A/B Testing and Experimentation</a>
+        <a href="#ml-tips" class="mobile-toc-pill">ML Tips</a>
+      </nav>
+
+      <div class="docs-shell">
+        <aside class="docs-sidebar" aria-label="Table of contents">
+          <p class="sidebar-group-title">Guide Modules</p>
+          <nav class="sidebar-nav">
+          <a href="#behavioral" class="sidebar-link" data-spy-link="behavioral"><span>Recruiter and Behavioral Round</span><span class="sidebar-count">01</span></a>
+          <a href="#leadership-principles" class="sidebar-link" data-spy-link="leadership-principles"><span>The 16 Leadership Principles & Sample Questions</span><span class="sidebar-count">02</span></a>
+          <a href="#python" class="sidebar-link" data-spy-link="python"><span>Python</span><span class="sidebar-count">03</span></a>
+          <a href="#sql" class="sidebar-link" data-spy-link="sql"><span>SQL</span><span class="sidebar-count">04</span></a>
+          <a href="#data-warehouse" class="sidebar-link" data-spy-link="data-warehouse"><span>Data Warehouse</span><span class="sidebar-count">05</span></a>
+          <a href="#power-bi" class="sidebar-link" data-spy-link="power-bi"><span>Power BI</span><span class="sidebar-count">06</span></a>
+          <a href="#product-sense" class="sidebar-link" data-spy-link="product-sense"><span>Product Sense and Case Studies</span><span class="sidebar-count">07</span></a>
+          <a href="#ab-testing" class="sidebar-link" data-spy-link="ab-testing"><span>A/B Testing and Experimentation</span><span class="sidebar-count">08</span></a>
+          <a href="#ml-tips" class="sidebar-link" data-spy-link="ml-tips"><span>ML Tips</span><span class="sidebar-count">09</span></a>
+          </nav>
+
+          <div class="sidebar-companion">
+            <a href="index.html" class="companion-card press">
+              <span class="companion-title">← Resources</span>
+            </a>
+          </div>
+        </aside>
+
+        <main class="docs-main" id="guide-content">
+          <div class="empty-state" id="empty-state">
+            <p><strong>No matches.</strong></p>
+          </div>
+          <section class="resource-section" data-section-id="behavioral" data-group="behavioral">
+<div class="section-header"><h2 id="behavioral">Recruiter and Behavioral Round</h2></div>
       <p>This round focuses on your background, communication skills, and fit for the role.</p>
       
       <h4>Introductory Questions</h4>
-      <ul>
+      <ul class="guide-list">
          <li>Tell me about yourself.</li>
          <li>Why do you want this role or company?</li>
          <li>What are your core strengths?</li>
@@ -251,7 +167,7 @@
       </ul>
 
       <h4>Situational and STAR Method Questions</h4>
-      <ul>
+      <ul class="guide-list">
          <li>Describe a challenging project you have worked on.</li>
          <li>How do you handle pressure or tight deadlines?</li>
          <li>Tell me about a time you made a data driven recommendation that was not followed.</li>
@@ -263,7 +179,7 @@
 
       <h4>The Core Strategy: STAR Method</h4>
       <p>For every behavioral question, do not meander. Use the <strong>STAR</strong> framework to structure your answers concisely.</p>
-      <ul>
+      <ul class="guide-list">
          <li><strong>S - Situation:</strong> Briefly describe the context or problem. (e.g., "We noticed a 15% drop in user engagement.")</li>
          <li><strong>T - Task:</strong> Explain your specific responsibility. (e.g., "I was tasked with identifying the root cause.")</li>
          <li><strong>A - Action:</strong> Describe <strong>what YOU did</strong> (not just "we"). Focus on your analysis, the tools used, and the decisions made. (e.g., "I performed a cohort analysis in SQL...")</li>
@@ -272,127 +188,191 @@
 
       <h4>Recruiter Round Tips (The "Fit" Check)</h4>
       <p>While the principles above are crucial for the behavioral rounds, the <strong>Recruiter Round</strong> (Day 1) is about making a strong first impression.</p>
-      <ul>
+      <ul class="guide-list">
          <li><strong>"Tell me about yourself":</strong> Keep it to 2 minutes. Highlight your current role, relevant past experience, and why you want to join <em>this specific company</em> (mentioning their principles is a great touch).</li>
          <li><strong>"Why Amazon?":</strong> Connect your answer to their specific products (e.g., AWS, Prime) or culture (Leadership Principles). Avoid generic answers; show you've done your research.</li>
          <li><strong>"What are your strengths?":</strong> Pick 2-3 strengths relevant to data analysis (e.g., "Turning complex data into actionable insights") and back them up with examples.</li>
          <li><strong>"What is your biggest weakness?":</strong> Be honest but choose a weakness that isn't critical to the role. Show <strong>self-awareness</strong> and the steps you are taking to improve.</li>
       </ul>
+</section>
 
-      <h2 id="leadership-principles">The 16 Leadership Principles & Sample Questions</h2>
+<section class="resource-section" data-section-id="leadership-principles" data-group="behavioral">
+<div class="section-header"><h2 id="leadership-principles">The 16 Leadership Principles & Sample Questions</h2></div>
       <p>Recruiters and hiring managers will ask questions designed to see if you embody these values. Prepare 2 stories for each principle using the STAR method.</p>
       
-      <div class="two-column-list">
-         <ul>
-            <li><strong>I. Customer Obsession:</strong> Leaders start with the customer and work backward. They work vigorously to earn and keep customer trust.
-               <ul>
+      <div class="lp-grid">
+            <details class="disclose" open>
+              <summary>I. Customer Obsession</summary>
+              <div class="disclose-body">
+                <p>Leaders start with the customer and work backward. They work vigorously to earn and keep customer trust.</p>
+                <ul>
                   <li>Tell me about a time you dealt with a difficult customer.</li>
                   <li>Describe a time you didn't meet customer expectations. How did you fix it?</li>
                   <li>How do you prioritize customer needs when you have conflicting data?</li>
                </ul>
-            </li>
-            <li><strong>II. Ownership:</strong> Leaders are owners. They think long-term and don't sacrifice long-term value for short-term results. They never say "that's not my job."
-               <ul>
+              </div>
+            </details>
+            <details class="disclose" open>
+              <summary>II. Ownership</summary>
+              <div class="disclose-body">
+                <p>Leaders are owners. They think long-term and don't sacrifice long-term value for short-term results. They never say "that's not my job."</p>
+                <ul>
                   <li>Tell me about a time you took on a task outside your job description.</li>
                   <li>Describe a time you had to work on a project with unclear responsibilities.</li>
                </ul>
-            </li>
-            <li><strong>III. Invent and Simplify:</strong> Leaders expect and require innovation and invention from their teams and always find ways to simplify.
-               <ul>
+              </div>
+            </details>
+            <details class="disclose" open>
+              <summary>III. Invent and Simplify</summary>
+              <div class="disclose-body">
+                <p>Leaders expect and require innovation and invention from their teams and always find ways to simplify.</p>
+                <ul>
                   <li>Describe a time you found a simple solution to a complex data problem.</li>
                   <li>Tell me about a time you automated a manual process to save time.</li>
                   <li><em>2026 note:</em> A strong answer increasingly mentions automating a manual step using a script or an AI assistant, not just an Excel macro — this signals you simplify with current tools.</li>
                </ul>
-            </li>
-            <li><strong>IV. Are Right, A Lot:</strong> Leaders have strong judgment and good instincts. They seek diverse perspectives and work to disconfirm their beliefs.
-               <ul>
+              </div>
+            </details>
+            <details class="disclose" open>
+              <summary>IV. Are Right, A Lot</summary>
+              <div class="disclose-body">
+                <p>Leaders have strong judgment and good instincts. They seek diverse perspectives and work to disconfirm their beliefs.</p>
+                <ul>
                   <li>Tell me about a time you had to make a decision with incomplete data.</li>
                   <li>Describe a time you were wrong. How did you handle it?</li>
                </ul>
-            </li>
-            <li><strong>V. Learn and Be Curious:</strong> Leaders are never done learning and always seek to improve themselves.
-               <ul>
+              </div>
+            </details>
+            <details class="disclose" open>
+              <summary>V. Learn and Be Curious</summary>
+              <div class="disclose-body">
+                <p>Leaders are never done learning and always seek to improve themselves.</p>
+                <ul>
                   <li>Tell me about an important lesson you learned in the past year.</li>
                   <li>Describe a situation that changed your perspective on a technical approach.</li>
                </ul>
-            </li>
-            <li><strong>VI. Hire and Develop the Best:</strong> Leaders raise the performance bar with every hire and promotion. They recognize talent and move them throughout the organization.
-               <ul>
+              </div>
+            </details>
+            <details class="disclose" open>
+              <summary>VI. Hire and Develop the Best</summary>
+              <div class="disclose-body">
+                <p>Leaders raise the performance bar with every hire and promotion. They recognize talent and move them throughout the organization.</p>
+                <ul>
                   <li>Tell me about a time you mentored a junior analyst.</li>
                   <li>Describe a time you helped a colleague improve their performance.</li>
                </ul>
-            </li>
-            <li><strong>VII. Insist on the Highest Standards:</strong> Leaders have relentlessly high standards. They ensure that defects do not get sent down the line and that problems are fixed.
-               <ul>
+              </div>
+            </details>
+            <details class="disclose" open>
+              <summary>VII. Insist on the Highest Standards</summary>
+              <div class="disclose-body">
+                <p>Leaders have relentlessly high standards. They ensure that defects do not get sent down the line and that problems are fixed.</p>
+                <ul>
                   <li>Tell me about a time you were dissatisfied with the quality of a project. What did you do?</li>
                   <li>Describe a time you motivated a team to go above and beyond.</li>
                </ul>
-            </li>
-            <li><strong>VIII. Think Big:</strong> Leaders create and communicate a bold direction that inspires results. They think differently and look around corners for ways to serve customers.
-               <ul>
+              </div>
+            </details>
+            <details class="disclose" open>
+              <summary>VIII. Think Big</summary>
+              <div class="disclose-body">
+                <p>Leaders create and communicate a bold direction that inspires results. They think differently and look around corners for ways to serve customers.</p>
+                <ul>
                   <li>Tell me about your most significant professional achievement.</li>
                   <li>Describe a time you proposed a bold new strategy based on your analysis.</li>
                </ul>
-            </li>
-            <li><strong>IX. Bias for Action:</strong> Speed matters in business. Many decisions and actions are reversible and do not need extensive study. Calculated risk-taking is valued.
-               <ul>
+              </div>
+            </details>
+            <details class="disclose" open>
+              <summary>IX. Bias for Action</summary>
+              <div class="disclose-body">
+                <p>Speed matters in business. Many decisions and actions are reversible and do not need extensive study. Calculated risk-taking is valued.</p>
+                <ul>
                   <li>Describe a time you took a calculated risk to meet a deadline.</li>
                   <li>Tell me about a time you acted to fix a problem without waiting for permission.</li>
                </ul>
-            </li>
-            <li><strong>X. Frugality:</strong> Accomplish more with less. Constraints breed resourcefulness, self-sufficiency, and invention.
-               <ul>
+              </div>
+            </details>
+            <details class="disclose" open>
+              <summary>X. Frugality</summary>
+              <div class="disclose-body">
+                <p>Accomplish more with less. Constraints breed resourcefulness, self-sufficiency, and invention.</p>
+                <ul>
                   <li>Tell me about a time you had to complete a project with limited resources or budget.</li>
                   <li>Describe a time you had to be resourceful to get the data you needed.</li>
                </ul>
-            </li>
-            <li><strong>XI. Earn Trust:</strong> Leaders listen attentively, speak candidly, and treat others respectfully. They are vocally self-critical, even when doing so is awkward or embarrassing.
-               <ul>
+              </div>
+            </details>
+            <details class="disclose" open>
+              <summary>XI. Earn Trust</summary>
+              <div class="disclose-body">
+                <p>Leaders listen attentively, speak candidly, and treat others respectfully. They are vocally self-critical, even when doing so is awkward or embarrassing.</p>
+                <ul>
                   <li>Describe a time you had to speak up in a difficult environment.</li>
                   <li>Tell me about a time you had to deliver bad news (e.g., poor metrics) to a stakeholder.</li>
                </ul>
-            </li>
-            <li><strong>XII. Dive Deep:</strong> Leaders operate at all levels, stay connected to the details, audit frequently, and are skeptical when metrics and anecdote differ.
-               <ul>
+              </div>
+            </details>
+            <details class="disclose" open>
+              <summary>XII. Dive Deep</summary>
+              <div class="disclose-body">
+                <p>Leaders operate at all levels, stay connected to the details, audit frequently, and are skeptical when metrics and anecdote differ.</p>
+                <ul>
                   <li>Tell me about the most complex problem you solved using deep data analysis.</li>
                   <li>Give an example of a time you used data to find the root cause of a specific issue.</li>
                </ul>
-            </li>
-            <li><strong>XIII. Have Backbone; Disagree and Commit:</strong> Leaders are obligated to respectfully challenge decisions when they disagree, even when doing so is uncomfortable or exhausting. Once a decision is determined, they commit wholly.
-               <ul>
+              </div>
+            </details>
+            <details class="disclose" open>
+              <summary>XIII. Have Backbone; Disagree and Commit</summary>
+              <div class="disclose-body">
+                <p>Leaders are obligated to respectfully challenge decisions when they disagree, even when doing so is uncomfortable or exhausting. Once a decision is determined, they commit wholly.</p>
+                <ul>
                   <li>Describe a time you disagreed with a team member or manager's approach.</li>
                   <li>Tell me about an unpopular decision you made and how you handled it.</li>
                </ul>
-            </li>
-            <li><strong>XIV. Deliver Results:</strong> Leaders focus on the key inputs for their business and deliver them with the right quality and in a timely fashion.
-               <ul>
+              </div>
+            </details>
+            <details class="disclose" open>
+              <summary>XIV. Deliver Results</summary>
+              <div class="disclose-body">
+                <p>Leaders focus on the key inputs for their business and deliver them with the right quality and in a timely fashion.</p>
+                <ul>
                   <li>Describe a situation where you faced multiple conflicting deadlines. How did you handle it?</li>
                   <li>Tell me about a time your team was struggling, and you helped them push through to success.</li>
                </ul>
-            </li>
-            <li><strong>XV. Strive to be Earth's Best Employer:</strong> Leaders work every day to create a safer, more productive, higher-performing, more diverse, and more just work environment.
-               <ul>
+              </div>
+            </details>
+            <details class="disclose" open>
+              <summary>XV. Strive to be Earth's Best Employer</summary>
+              <div class="disclose-body">
+                <p>Leaders work every day to create a safer, more productive, higher-performing, more diverse, and more just work environment.</p>
+                <ul>
                   <li>Give an example of a time you fostered an inclusive environment in your team.</li>
                   <li>How do you handle varying strengths and weaknesses within a project team?</li>
                </ul>
-            </li>
-            <li><strong>XVI. Success and Scale Bring Broad Responsibility:</strong> We must be humble and thoughtful about even the secondary effects of our actions. Leaders create more than they consume and always leave things better than how they found them.
-               <ul>
+              </div>
+            </details>
+            <details class="disclose" open>
+              <summary>XVI. Success and Scale Bring Broad Responsibility</summary>
+              <div class="disclose-body">
+                <p>We must be humble and thoughtful about even the secondary effects of our actions. Leaders create more than they consume and always leave things better than how they found them.</p>
+                <ul>
                   <li>Describe a moral or ethical dilemma you faced at work.</li>
                   <li>Tell me about a time you left a project or process in a better state than you found it.</li>
                </ul>
-            </li>
-         </ul>
-      </div>
-      <p><em>Reference:</em> <a href="https://www.levels.fyi/blog/amazon-leadership-principles.html">Levels.fyi — Amazon Leadership Principles: Questions and Interview Tips</a></p>
+              </div>
+            </details>
+         </div>
+      <p><em>Reference:</em> <a class="guide-ref-link" href="https://www.levels.fyi/blog/amazon-leadership-principles.html">Levels.fyi — Amazon Leadership Principles: Questions and Interview Tips</a></p>
+</section>
 
-      <hr>
-
-      <h2 id="python">Python</h2>
+<section class="resource-section" data-section-id="python" data-group="coding">
+<div class="section-header"><h2 id="python">Python</h2></div>
       <p>Python interviews assess coding efficiency, library knowledge (Pandas/NumPy), and clean code practices.</p>
-      <ul>
+      <ul class="guide-list">
          <li><strong>Pandas & Data Manipulation:</strong>
-            <ul>
+            <ul class="guide-list">
                <li>When to use .map(), .apply(), and .applymap().</li>
                <li>How to add grouped statistics without merging (using transform).</li>
                <li>Why you should avoid .iterrows().</li>
@@ -400,7 +380,7 @@
             </ul>
          </li>
          <li><strong>Performance & Optimization:</strong>
-            <ul>
+            <ul class="guide-list">
                <li>Why NumPy outperforms native Python lists.</li>
                <li>Explain Broadcasting in NumPy.</li>
                <li>Fast unique value counting (using Collections vs Pandas).</li>
@@ -408,20 +388,20 @@
             </ul>
          </li>
          <li><strong>Coding Challenges:</strong>
-            <ul>
+            <ul class="guide-list">
                <li>Write a query to count daily active users (DAU) for each of the last 30 days.</li>
                <li>Write a function to calculate the maximum possible profit from a single purchase and sale of a stock.</li>
             </ul>
          </li>
       </ul>
+</section>
 
-      <hr>
-
-      <h2 id="sql">SQL</h2>
+<section class="resource-section" data-section-id="sql" data-group="coding">
+<div class="section-header"><h2 id="sql">SQL</h2></div>
 
       <h4>Database Fundamentals</h4>
       <p>Before diving into SQL queries, it is essential to understand the foundational concepts of databases:</p>
-      <ul>
+      <ul class="guide-list">
          <li><strong>What is a Database (DB)?</strong> A database is an organized collection of data stored and accessed electronically. It allows efficient data retrieval and management.</li>
          <li><strong>What is SQL?</strong> SQL (Structured Query Language) is a programming language used to interact with databases. It helps perform operations like retrieving, updating, or managing data.</li>
          <li><strong>What is a Query?</strong> A query is a set of instructions written in SQL to communicate with a database and perform specific tasks, such as retrieving data.</li>
@@ -433,7 +413,7 @@
       </ul>
 
       <h4>SQL Fundamentals & Intermediate Concepts</h4>
-      <ul>
+      <ul class="guide-list">
          <li><strong>Basic SQL Commands:</strong> <code>SELECT</code> Statement (Used to retrieve data from a database), <code>WHERE</code> Clause (Filters records based on conditions), and CRUD Operations (Create, Read, Update, Delete).</li>
          <li><strong>ORDER BY Clause:</strong> Allows sorting of data in ascending or descending order.</li>
          <li><strong>Joins:</strong> Combine data from multiple tables based on a related column (Inner Join, Left Join, Right Join, Outer Join, Self Join).</li>
@@ -446,11 +426,11 @@
 
       <h4>Optimization & Order of Operations</h4>
       <p><strong>SQL does NOT execute queries in the same order it is written in.</strong></p>
-      <ul>
+      <ul class="guide-list">
          <li>SQL commands are written in this order: SELECT, FROM, JOIN, WHERE, GROUP BY, HAVING, ORDER BY, LIMIT.</li>
          <li>But are executed in this order: FROM, JOIN, WHERE, GROUP BY, HAVING, SELECT, ORDER BY, LIMIT.</li>
          <li><strong>How do we use SQL order of operations to write queries?</strong>
-            <ul>
+            <ul class="guide-list">
                <li>Start by optimizing the FROM clause: When using multiple tables, always start with the smallest table to reduce initial data volume.</li>
                <li>Optimize your JOINs using the SQL order of operations. JOINs are one of the first to be executed & they are computationally expensive.</li>
                <li>Order your JOINs to start with the smallest dataset that gets increasingly larger.</li>
@@ -466,7 +446,7 @@
       </ul>
 
       <h4>Techniques for Effective Data Cleaning</h4>
-      <ul>
+      <ul class="guide-list">
          <li>Replace NULL values with a default value or remove them based on the context: <code>SELECT COALESCE(column_name, 'DefaultValue') FROM table_name;</code></li>
          <li>Identify and delete duplicate rows based on key columns using a CTE and <code>ROW_NUMBER()</code>.</li>
          <li>Convert text to lower or upper case to ensure consistency: <code>SELECT LOWER(column_name) AS cleaned_column FROM table_name;</code></li>
@@ -479,7 +459,7 @@
       </ul>
 
       <h4>SQL Interview Questions</h4>
-      <ul class="two-column-list">
+      <ul class="guide-list">
          <li><strong>Basic Functions:</strong> Write a SQL query to find the number of companies that have posted duplicate job listings.</li>
          <li><strong>Ratios:</strong> Write a SQL query to calculate the percentage of high frequency customers (more than 5 orders) for a specific month.</li>
          <li><strong>Ranking:</strong> Write a SQL query to find the second highest salary in a department, considering ties.</li>
@@ -501,18 +481,22 @@
          <li>Stored Procedure use cases</li>
          <li>Views – why we create them</li>
       </ul>
+</section>
 
-      <h2 id="data-warehouse">Data Warehouse</h2>
-      <ul>
+<section class="resource-section" data-section-id="data-warehouse" data-group="bi">
+<div class="section-header"><h2 id="data-warehouse">Data Warehouse</h2></div>
+      <ul class="guide-list">
          <li>Difference between Surrogate Key and Natural Key (Important)</li>
          <li>Different types of Slowly Changing Dimensions (SCD)</li>
          <li>What is a Temporal Table?</li>
          <li>What is a Factless Fact Table? Provide a use case</li>
          <li>What is Granularity in a Data Warehouse?</li>
       </ul>
+</section>
 
-      <h2 id="power-bi">Power BI</h2>
-      <ul>
+<section class="resource-section" data-section-id="power-bi" data-group="bi">
+<div class="section-header"><h2 id="power-bi">Power BI</h2></div>
+      <ul class="guide-list">
          <li><strong>Data Modeling:</strong> Best practices to optimize data models in DirectQuery and Import modes; Detailed differences between DirectQuery and Import mode for large datasets; How to change filter direction without modifying the data model; Managing Dual Mode storage and reducing query load; Many-to-Many relationships: why they occur and how to fix them (end-to-end); Dynamic Row-Level Security (RLS) implementation and relationship management; Schema preference (Star vs Snowflake) based on requirements; Can a factless fact table act as a bridge table in many-to-many relationships?</li>
          <li><strong>Power Query:</strong> Parameters use cases (especially switching data sources); Difference between Duplicate and Reference queries (with scenarios); How to push transformations back to the data source; Power Query vs Source-level transformations – when to use which; Column profiling and how it helps; Handling nulls and blanks; Reading and understanding M Code; Group By – why and when it is used.</li>
          <li><strong>DAX:</strong> Difference between SUM and SUMX (row context vs filter context); Running Total with Date and without Date; YoY and Growth percentage calculations; RANKX use cases (including ranking two columns in a matrix); Handling limitations of DAX functions in DirectQuery mode; RELATED vs RELATEDTABLE; Optimizing slow DAX measures (performance tuning steps); DATESYTD vs TOTALYTD; VALUES vs ALL vs FILTER (use cases); TOP N customers – with DAX and without DAX; Moving Average use cases; SWITCH vs IF (differences with scenarios); SAMEPERIODLASTYEAR vs PARALLELPERIOD.</li>
@@ -520,12 +504,14 @@
          <li><strong>Service:</strong> Dataflows – why and when to use them; Version control strategies for published reports; Deployment Pipelines; User access management and role assignments; Creating and managing Power BI Apps; Dynamic and automated data refresh strategies; Report security best practices; Power BI licensing overview; Awareness of latest Power BI updates (Important).</li>
          <li><strong>Best Practices:</strong> Checklist before starting report development; Performance optimization techniques: Import Mode optimization strategies, DirectQuery Mode optimization strategies.</li>
       </ul>
+</section>
 
-      <h2 id="product-sense">Product Sense and Case Studies</h2>
+<section class="resource-section" data-section-id="product-sense" data-group="product">
+<div class="section-header"><h2 id="product-sense">Product Sense and Case Studies</h2></div>
       <p>These questions test your ability to think critically about business problems and metrics.</p>
-      <ul>
+      <ul class="guide-list">
          <li><strong>Measuring Success:</strong>
-            <ul>
+            <ul class="guide-list">
                <li>YouTube introduces a 10 second video format. What metrics would you use to measure its success?</li>
                <li>YouTube launches a live streaming feature. How would you measure its success?</li>
                <li>Netflix releases a "Shuffle Play" button. How can you tell if it is driving engagement?</li>
@@ -536,7 +522,7 @@
             </ul>
          </li>
          <li><strong>Product Ideation:</strong>
-            <ul>
+            <ul class="guide-list">
                <li>How would you improve user retention on Reddit?</li>
                <li>How would you improve Google Calendar?</li>
                <li>What new feature would you add to Duolingo to increase user motivation?</li>
@@ -544,7 +530,7 @@
             </ul>
          </li>
          <li><strong>Investigation (Metric Drops) & Diagnosing a Problem:</strong>
-            <ul>
+            <ul class="guide-list">
                <li>TikTok's user engagement dropped by 15 percent. How would you investigate this drop?</li>
                <li>The number of active listings on eBay decreased by 8%. How do you diagnose?</li>
                <li>Amazon's average cart abandonment rate has increased by 5%. How would you investigate?</li>
@@ -555,11 +541,11 @@
                <li><strong>Time Aspect:</strong> Did the change happen suddenly or progressively?</li>
                <li><strong>Internal vs. External Factors:</strong> Check for bugs/data issues (internal) vs. seasonality, competitors, or special events (external).</li>
                <li><strong>Segmentation:</strong> Break down the data by region, platform (iOS/Android), or user demographics to isolate the cause.</li>
-               <li><strong>Decompose the Metric:</strong> Break the metric into its components (e.g., $DAU = Existing + New + Resurrected - Churned$) to find the specific driver.</li>
+               <li><strong>Decompose the Metric:</strong> Break the metric into its components (e.g., <code>DAU = Existing + New + Resurrected − Churned</code>) to find the specific driver.</li>
             </ul>
          </li>
          <li><strong>Launch or Not:</strong>
-            <ul>
+            <ul class="guide-list">
                <li>This involves deciding whether to release a feature based on experimental results.</li>
                <li><strong>Experiment Design:</strong> Explain how to split users into control/treatment groups and determine the duration of the test.</li>
                <li><strong>Conflicting Results:</strong> If one metric goes up but another goes down, translate the trade-off into business impact.</li>
@@ -567,10 +553,12 @@
             </ul>
          </li>
       </ul>
+</section>
 
-      <h2 id="ab-testing">A/B Testing and Experimentation</h2>
+<section class="resource-section" data-section-id="ab-testing" data-group="product">
+<div class="section-header"><h2 id="ab-testing">A/B Testing and Experimentation</h2></div>
       <p>This section covers the design and analysis of experiments.</p>
-      <ul>
+      <ul class="guide-list">
          <li><strong>Design and Strategy:</strong> How do you decide which features to A/B test? What factors would you consider when designing an A/B test? Let's say we are launching a new checkout button. How would you design an A/B test to evaluate its effectiveness?</li>
          <li><strong>Analysis and Interpretation:</strong> How do you interpret the results of an A/B test? How do you decide whether to implement the results of an A/B test? What are some common mistakes in A/B testing, and how can they be avoided?</li>
          <li>How do you decide what to A/B test?</li>
@@ -586,13 +574,13 @@
          <li>How do you decide to ship experiment results?</li>
          <li>Common A/B testing mistakes.</li>
       </ul>
+</section>
 
-      <hr>
-
-      <h2 id="ml-tips">ML Tips</h2>
+<section class="resource-section" data-section-id="ml-tips" data-group="ml">
+<div class="section-header"><h2 id="ml-tips">ML Tips</h2></div>
 
       <h4>General ML Tips</h4>
-      <ul>
+      <ul class="guide-list">
          <li>Understand the business problem, then frame it as an ML problem: Otherwise you will build a great ML model, that does not move the business metric it was intended to move.</li>
          <li>What is the business metric we want to improve? It is crucial you talk with all relevant stakeholders at the beginning of the project. They have more business context than you and can help you understand what is the target you need to shoot at.</li>
          <li>What is the baseline we need to beat? Is there any solution currently working to solve this, like some rule-based heuristics? If there is one, this is the benchmark you have to beat in order to have a business impact. If there is none, you can have a quick win by implementing a non-ML solution.</li>
@@ -606,7 +594,7 @@
       </ul>
 
       <h4>By Boris Meinardus</h4>
-      <ul>
+      <ul class="guide-list">
          <li>Think about math the right way. Don’t just memorize formulas, but rather understand the ideas behind them. Formulas are just a way of expressing human ideas in a formal language. Once you understand this, you can break down complex derivations into a series of steps that you can follow. Learn to recognize when you can apply which rule.</li>
          <li>Coding is all about debugging. Don’t be afraid to write code that doesn’t work at first. The important thing is to learn from your mistakes and keep trying.</li>
          <li>Understand how to read large codebases. When you’re working on a new project, start by finding the train.py and eval.py files. These files will give you an overview of the codebase and how the different parts fit together.</li>
@@ -615,7 +603,7 @@
       </ul>
 
       <h4>By Elad Cohen (Hiring for Junior Positions)</h4>
-      <ul>
+      <ul class="guide-list">
          <li>Do you understand the fundamentals and theory of machine learning?</li>
          <li>Do you have the necessary coding skills (usually Python or R)?</li>
          <li>Can you demonstrate both of these points (e.g., walk the walk, not just talk the talk)?</li>
@@ -623,7 +611,7 @@
       </ul>
 
       <h4>By Meri Nova (Interview Components)</h4>
-      <ul>
+      <ul class="guide-list">
          <li><strong>The Coding Interview:</strong> Prepare for Data Structures (Arrays, linked lists, stacks, queues, trees, heaps, hash tables, and graphs), Algorithms (BFS, DFS, Recursion, Sorting algorithms), and Big O Notation.</li>
          <li><strong>ML Fundamentals:</strong> Prepare for Core ML Concepts (Supervised vs unsupervised learning, Overfitting vs underfitting, Bias-variance tradeoff, Regularization techniques, Evaluation metrics), Algorithms (Random forests, Gradient boosting, SVMs, K-means, PCA), and Deep Learning (NN, Activation functions, Backpropagation, CNNs, RNNs, LSTM, Transformers).</li>
          <li><em>2026 note:</em> classical ML is not optional just because GenAI is trendy. Several 2026 interview guides specifically warn candidates not to neglect it — a good engineer still knows when a Random Forest beats an expensive, latency-heavy LLM call. [2026 UPDATE]</li>
@@ -635,7 +623,7 @@
       </ul>
 
       <h4>What's Changed Going Into 2026</h4>
-      <ul>
+      <ul class="guide-list">
          <li>Classical ML + GenAI, not classical ML or GenAI. The market wants engineers who can choose the right tool — sometimes that's a Random Forest, sometimes an LLM with RAG — and explain the cost/latency trade-off either way.</li>
          <li>Production fluency is the differentiator. Multiple 2026 guides note that candidates increasingly fail not from lacking textbook knowledge, but from being unable to explain a real production failure end-to-end, or what a design choice costs in production.</li>
          <li>Demand for AI/ML engineers is way up. Industry analysts have flagged AI/ML engineering as one of the most in-demand technical roles for 2026, with a large share of the engineering workforce expected to need GenAI upskilling.</li>
@@ -644,27 +632,158 @@
       </ul>
 
       <h4>A Few Concrete Things to Add to Your Study Plan</h4>
-      <ul>
+      <ul class="guide-list">
          <li>Build (or polish) one end-to-end project that includes deployment and monitoring — not just a model in a notebook. This is consistently cited as the single best differentiator.</li>
          <li>Pick one vector database and one orchestration framework (e.g. pgvector + LangChain, or Pinecone + LlamaIndex) and get hands-on — be able to explain the design choices, not just name-drop them.</li>
          <li>Practice explaining a real production failure or trade-off you've encountered, end-to-end, in plain language.</li>
          <li>Don't drop classical ML fundamentals from your prep just because LLM questions are trendy — they're both being tested.</li>
       </ul>
-      <a href="#top" class="back-to-top" id="back-to-top" aria-label="Back to top">↑ Top</a>
-<!-- Script to open external links in a new tab and toggle back-to-top -->
-      <script>
-         document.querySelectorAll('a').forEach(link => {
-            let href = link.getAttribute('href');
-            if (href && href.startsWith('http')) {
-               link.setAttribute('target', '_blank');
-               link.setAttribute('rel', 'noopener noreferrer');
-            }
-         });
+</section>
+        </main>
+      </div>
+    </div>
+  </section>
 
-         const backToTop = document.getElementById('back-to-top');
-         window.addEventListener('scroll', () => {
-            backToTop.classList.toggle('visible', window.scrollY > 300);
-         }, { passive: true });
-      </script>
-   </body>
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="column site-footer-inner">
+      <span class="rivet rivet-tl" aria-hidden="true"></span>
+      <span class="rivet rivet-tr" aria-hidden="true"></span>
+      <div class="footer-meta">
+        <span class="footer-title">Interview Guide &amp; Tips</span>
+      </div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="#top">Back to top</a>
+        <a href="index.html">Resources</a>
+        <a href="#leadership-principles">16 Principles</a>
+        <a href="#sql">SQL</a>
+        <a href="#ml-tips">ML Tips</a>
+      </nav>
+    </div>
+  </footer>
+
+  <a href="#top" class="back-to-top press" id="back-to-top" data-glass-host data-glass-material="clear" aria-label="Back to top">↑ Top</a>
+
+  <script src="liquid-glass.js" defer></script>
+  <script>
+    (function () {
+      document.querySelectorAll('a').forEach(function (link) {
+        var href = link.getAttribute('href');
+        if (href && href.startsWith('http')) {
+          link.setAttribute('target', '_blank');
+          link.setAttribute('rel', 'noopener noreferrer');
+        }
+      });
+
+      var backToTop = document.getElementById('back-to-top');
+      window.addEventListener('scroll', function () {
+        if (backToTop) backToTop.classList.toggle('visible', window.scrollY > 300);
+      }, { passive: true });
+
+      var toggleLpsBtn = document.getElementById('toggle-lps');
+      var lpDetails = Array.prototype.slice.call(document.querySelectorAll('.lp-grid details.disclose'));
+      var lpsOpen = true;
+      if (toggleLpsBtn && lpDetails.length) {
+        toggleLpsBtn.addEventListener('click', function () {
+          lpsOpen = !lpsOpen;
+          lpDetails.forEach(function (d) { d.open = lpsOpen; });
+          toggleLpsBtn.textContent = lpsOpen ? 'Collapse LPs' : 'Expand LPs';
+        });
+      }
+
+      var searchInput = document.getElementById('guide-search');
+      var clearBtn = document.getElementById('search-clear');
+      var kbdHint = document.getElementById('search-kbd');
+      var statusEl = document.getElementById('filter-status');
+      var emptyState = document.getElementById('empty-state');
+      var segGroup = document.querySelector('[data-segmented]');
+      var filterButtons = Array.prototype.slice.call(document.querySelectorAll('[data-filter]'));
+      var sections = Array.prototype.slice.call(document.querySelectorAll('.resource-section'));
+      var activeFilter = 'all';
+
+      function applyFilters() {
+        var q = (searchInput ? searchInput.value : '').trim().toLowerCase();
+        if (clearBtn) clearBtn.classList.toggle('visible', q.length > 0);
+        if (kbdHint) kbdHint.style.display = q.length > 0 ? 'none' : '';
+
+        var visibleSections = 0;
+        sections.forEach(function (sec) {
+          var groupMatch = activeFilter === 'all' || sec.dataset.group === activeFilter;
+          var textMatch = !q || sec.textContent.toLowerCase().indexOf(q) !== -1;
+          var show = groupMatch && textMatch;
+          sec.classList.toggle('is-hidden', !show);
+          if (show) {
+            visibleSections += 1;
+            if (q) {
+              sec.querySelectorAll('details.disclose').forEach(function (d) {
+                var hit = d.textContent.toLowerCase().indexOf(q) !== -1;
+                d.classList.toggle('is-hidden', !hit);
+                if (hit) d.open = true;
+              });
+            } else {
+              sec.querySelectorAll('details.disclose').forEach(function (d) {
+                d.classList.remove('is-hidden');
+              });
+            }
+          }
+        });
+
+        if (statusEl) {
+          statusEl.textContent = String(visibleSections);
+        }
+        if (emptyState) {
+          emptyState.classList.toggle('visible', visibleSections === 0);
+        }
+        if (window.LiquidGlass) window.LiquidGlass.invalidateAll();
+      }
+
+      filterButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeFilter = btn.dataset.filter || 'all';
+          filterButtons.forEach(function (b) {
+            b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+          });
+          if (segGroup) segGroup.dispatchEvent(new CustomEvent('segmented:update'));
+          applyFilters();
+        });
+      });
+
+      if (searchInput) searchInput.addEventListener('input', applyFilters);
+      if (clearBtn && searchInput) {
+        clearBtn.addEventListener('click', function () {
+          searchInput.value = '';
+          searchInput.focus();
+          applyFilters();
+        });
+      }
+
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === '/' && document.activeElement !== searchInput && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k')) {
+          e.preventDefault();
+          if (searchInput) searchInput.focus();
+        } else if (e.key === 'Escape' && document.activeElement === searchInput) {
+          searchInput.value = '';
+          searchInput.blur();
+          applyFilters();
+        }
+      });
+
+      var spyLinks = Array.prototype.slice.call(document.querySelectorAll('[data-spy-link]'));
+      var headings = spyLinks.map(function (a) { return document.getElementById(a.dataset.spyLink); }).filter(Boolean);
+      if ('IntersectionObserver' in window && headings.length) {
+        var obs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              var id = entry.target.id;
+              spyLinks.forEach(function (a) {
+                a.classList.toggle('active', a.dataset.spyLink === id);
+              });
+            }
+          });
+        }, { rootMargin: '-20% 0px -70% 0px' });
+        headings.forEach(function (h) { obs.observe(h); });
+      }
+    })();
+  </script>
+</body>
 </html>
