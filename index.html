@@ -3,13 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#fbfbfc">
+  <meta name="theme-color" content="#faf9f5">
   <title>Data &amp; ML Resources</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cal+Sans&family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
-  <script>(function(){try{var t=localStorage.getItem("lg-theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);document.documentElement.style.colorScheme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",t==="dark"?"#08090a":"#fbfbfc");if(sessionStorage.getItem("lg-entered"))document.documentElement.setAttribute("data-entered","")}catch(e){}})()</script>
+  <script>(function(){try{var t=localStorage.getItem("lg-theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);document.documentElement.style.colorScheme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",t==="dark"?"#141413":"#faf9f5")}catch(e){}})()</script>
   <link rel="stylesheet" href="styles.css">
   <style>
     .theme-sun { display: block; }
@@ -19,9 +16,8 @@
   </style>
 </head>
 <body id="top">
-  <!-- Header -->
   <header class="site-header">
-    <div class="column site-header-inner">
+    <div class="container site-header-inner">
       <a href="index.html" class="brand-link">
         <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" width="18" height="18" aria-hidden="true">
   <line x1="4" y1="5" x2="12" y2="3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.65"/>
@@ -47,109 +43,87 @@
         <span class="brand-title">Data &amp; ML Resources</span>
       </a>
 
-      <nav class="dock" aria-label="Primary" data-glass-dock>
-        <span class="dock-highlight" data-dock-highlight aria-hidden="true"></span>
-        <a href="index.html" class="dock-item active" data-dock-item aria-current="page">Resources</a>
-        <a href="guide.html" class="dock-item" data-dock-item>Interview Guide</a>
+      <nav class="header-nav" aria-label="Primary">
+        <a href="index.html" class="header-nav-link active" aria-current="page">Resources</a>
+        <a href="guide.html" class="header-nav-link">Interview Guide</a>
       </nav>
 
       <div class="header-actions">
-        <button type="button" class="glass-btn glass-btn--icon press" data-glass-host data-glass-material="clear" data-theme-toggle aria-label="Toggle color theme" title="Toggle theme">
-  <svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-  <svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
-</button>
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle color theme" title="Toggle theme">
+          <svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
       </div>
     </div>
   </header>
 
-  <!-- Hero Stage -->
-  <section class="relative">
-    <div class="column hero-stage">
-      <div class="hero-grid-bg" aria-hidden="true"></div>
-      <div class="hero-inner">
-        <h1 class="hero-title enter" style="--d: 0.08s">Ultimate Data &amp; ML Resources</h1>
+  <section class="hero">
+    <div class="container">
+      <div class="hero-header">
+        <h1 class="hero-title">Ultimate Data &amp; ML Resources</h1>
+        <a href="guide.html" class="hero-action">Interview Guide →</a>
+      </div>
 
-        <div class="hero-controls enter" style="--d: 0.16s">
-          <div class="search-row">
-            <div class="glass-search-wrap" data-glass-host data-glass-material="clear" data-glass-swell="false" data-glass-pull="false">
-              <svg class="glass-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-              <input id="resource-search" class="glass-search-input" type="search" placeholder="Search..." aria-label="Filter resources" autocomplete="off">
-              <span class="search-kbd" id="search-kbd" aria-hidden="true">/</span>
-              <button type="button" id="search-clear" class="search-clear" aria-label="Clear search">&times;</button>
-            </div>
-            <a href="guide.html" class="glass-btn glass-btn--lg glass-btn--tinted press" data-glass-host data-glass-material="tinted">
-              Interview Guide
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            </a>
+      <div class="controls-bar">
+        <div class="search-row">
+          <div class="search-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input id="resource-search" class="search-input" type="search" placeholder="Search..." aria-label="Filter resources" autocomplete="off">
+            <span class="search-kbd" id="search-kbd" aria-hidden="true">/</span>
+            <button type="button" id="search-clear" class="search-clear" aria-label="Clear search">&times;</button>
+          </div>
+        </div>
+
+        <div class="filter-row">
+          <div class="filter-tabs" role="group" aria-label="Filter resource category">
+            <button type="button" class="filter-tab" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="filter-tab" data-filter="reading" aria-pressed="false">Roadmaps &amp; Books</button>
+            <button type="button" class="filter-tab" data-filter="courses" aria-pressed="false">Courses &amp; Video</button>
+            <button type="button" class="filter-tab" data-filter="research" aria-pressed="false">Papers &amp; Blogs</button>
+            <button type="button" class="filter-tab" data-filter="practice" aria-pressed="false">SQL &amp; Tools</button>
+            <button type="button" class="filter-tab" data-filter="career" aria-pressed="false">Career &amp; Jobs</button>
+          </div>
+          <div class="filter-right">
+            <span class="filter-meta" id="filter-status">311</span>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Filter Band -->
-  <section class="frame-section">
-    <div class="column filter-band">
-      <span class="rivet rivet-tl" aria-hidden="true"></span>
-      <span class="rivet rivet-tr" aria-hidden="true"></span>
-      <div class="segmented" role="group" aria-label="Filter resource category" data-segmented>
-        <span class="segmented-lens" data-segmented-lens aria-hidden="true"></span>
-        <button type="button" class="segmented-item" data-segmented-item data-filter="all" aria-pressed="true">All</button>
-        <button type="button" class="segmented-item" data-segmented-item data-filter="reading" aria-pressed="false">Roadmaps &amp; Books</button>
-        <button type="button" class="segmented-item" data-segmented-item data-filter="courses" aria-pressed="false">Courses &amp; Video</button>
-        <button type="button" class="segmented-item" data-segmented-item data-filter="research" aria-pressed="false">Papers &amp; Blogs</button>
-        <button type="button" class="segmented-item" data-segmented-item data-filter="practice" aria-pressed="false">SQL &amp; Tools</button>
-        <button type="button" class="segmented-item" data-segmented-item data-filter="career" aria-pressed="false">Career &amp; Jobs</button>
-      </div>
-      <span class="filter-meta" id="filter-status">311</span>
-    </div>
-  </section>
+  <nav class="mobile-toc" aria-label="Jump to section">
+    <a href="#roadmaps" class="mobile-toc-pill">Roadmaps</a>
+    <a href="#books" class="mobile-toc-pill">Books</a>
+    <a href="#youtube" class="mobile-toc-pill">YouTube Channels &amp; Playlists</a>
+    <a href="#papers" class="mobile-toc-pill">Research Papers</a>
+    <a href="#cheatsheets" class="mobile-toc-pill">Cheat Sheets &amp; Notes</a>
+    <a href="#courses" class="mobile-toc-pill">Courses &amp; Platforms</a>
+    <a href="#sql-practice" class="mobile-toc-pill">SQL &amp; Coding Practice</a>
+    <a href="#tools" class="mobile-toc-pill">Interactive Tools &amp; Visualizers</a>
+    <a href="#blogs" class="mobile-toc-pill">Tech Blogs</a>
+    <a href="#career" class="mobile-toc-pill">Career &amp; Interview Prep</a>
+    <a href="#jobs" class="mobile-toc-pill">Job Boards</a>
+  </nav>
 
-  <!-- Main Docs Shell -->
-  <section class="frame-section">
-    <div class="column">
-      <span class="rivet rivet-tl" aria-hidden="true"></span>
-      <span class="rivet rivet-tr" aria-hidden="true"></span>
-
-      <nav class="mobile-toc" aria-label="Jump to section">
-        <a href="#roadmaps" class="mobile-toc-pill">Roadmaps</a>
-        <a href="#books" class="mobile-toc-pill">Books</a>
-        <a href="#youtube" class="mobile-toc-pill">YouTube Channels & Playlists</a>
-        <a href="#papers" class="mobile-toc-pill">Research Papers</a>
-        <a href="#cheatsheets" class="mobile-toc-pill">Cheat Sheets & Notes</a>
-        <a href="#courses" class="mobile-toc-pill">Courses & Platforms</a>
-        <a href="#sql-practice" class="mobile-toc-pill">SQL & Coding Practice</a>
-        <a href="#tools" class="mobile-toc-pill">Interactive Tools & Visualizers</a>
-        <a href="#blogs" class="mobile-toc-pill">Tech Blogs</a>
-        <a href="#career" class="mobile-toc-pill">Career & Interview Prep</a>
-        <a href="#jobs" class="mobile-toc-pill">Job Boards</a>
+  <div class="container docs-shell">
+    <aside class="docs-sidebar" aria-label="Table of contents">
+      <p class="sidebar-group-title">Sections</p>
+      <nav class="sidebar-nav">
+        <a href="#roadmaps" class="sidebar-link" data-spy-link="roadmaps"><span>Roadmaps</span><span class="sidebar-count">4</span></a>
+        <a href="#books" class="sidebar-link" data-spy-link="books"><span>Books</span><span class="sidebar-count">53</span></a>
+        <a href="#youtube" class="sidebar-link" data-spy-link="youtube"><span>YouTube Channels &amp; Playlists</span><span class="sidebar-count">62</span></a>
+        <a href="#papers" class="sidebar-link" data-spy-link="papers"><span>Research Papers</span><span class="sidebar-count">12</span></a>
+        <a href="#cheatsheets" class="sidebar-link" data-spy-link="cheatsheets"><span>Cheat Sheets &amp; Notes</span><span class="sidebar-count">18</span></a>
+        <a href="#courses" class="sidebar-link" data-spy-link="courses"><span>Courses &amp; Platforms</span><span class="sidebar-count">24</span></a>
+        <a href="#sql-practice" class="sidebar-link" data-spy-link="sql-practice"><span>SQL &amp; Coding Practice</span><span class="sidebar-count">33</span></a>
+        <a href="#tools" class="sidebar-link" data-spy-link="tools"><span>Interactive Tools &amp; Visualizers</span><span class="sidebar-count">29</span></a>
+        <a href="#blogs" class="sidebar-link" data-spy-link="blogs"><span>Tech Blogs</span><span class="sidebar-count">22</span></a>
+        <a href="#career" class="sidebar-link" data-spy-link="career"><span>Career &amp; Interview Prep</span><span class="sidebar-count">17</span></a>
+        <a href="#jobs" class="sidebar-link" data-spy-link="jobs"><span>Job Boards</span><span class="sidebar-count">37</span></a>
       </nav>
+    </aside>
 
-      <div class="docs-shell">
-        <aside class="docs-sidebar" aria-label="Table of contents">
-          <p class="sidebar-group-title">Sections</p>
-          <nav class="sidebar-nav">
-          <a href="#roadmaps" class="sidebar-link" data-spy-link="roadmaps"><span>Roadmaps</span><span class="sidebar-count">4</span></a>
-          <a href="#books" class="sidebar-link" data-spy-link="books"><span>Books</span><span class="sidebar-count">53</span></a>
-          <a href="#youtube" class="sidebar-link" data-spy-link="youtube"><span>YouTube Channels & Playlists</span><span class="sidebar-count">62</span></a>
-          <a href="#papers" class="sidebar-link" data-spy-link="papers"><span>Research Papers</span><span class="sidebar-count">12</span></a>
-          <a href="#cheatsheets" class="sidebar-link" data-spy-link="cheatsheets"><span>Cheat Sheets & Notes</span><span class="sidebar-count">18</span></a>
-          <a href="#courses" class="sidebar-link" data-spy-link="courses"><span>Courses & Platforms</span><span class="sidebar-count">24</span></a>
-          <a href="#sql-practice" class="sidebar-link" data-spy-link="sql-practice"><span>SQL & Coding Practice</span><span class="sidebar-count">33</span></a>
-          <a href="#tools" class="sidebar-link" data-spy-link="tools"><span>Interactive Tools & Visualizers</span><span class="sidebar-count">29</span></a>
-          <a href="#blogs" class="sidebar-link" data-spy-link="blogs"><span>Tech Blogs</span><span class="sidebar-count">22</span></a>
-          <a href="#career" class="sidebar-link" data-spy-link="career"><span>Career & Interview Prep</span><span class="sidebar-count">17</span></a>
-          <a href="#jobs" class="sidebar-link" data-spy-link="jobs"><span>Job Boards</span><span class="sidebar-count">37</span></a>
-          </nav>
-
-          <div class="sidebar-companion">
-            <a href="guide.html" class="companion-card press">
-              <span class="companion-title">Interview Guide →</span>
-            </a>
-          </div>
-        </aside>
-
-        <main class="docs-main" id="resources-content">
+    <main class="docs-main" id="resources-content">
           <div class="empty-state" id="empty-state">
             <p><strong>No matches.</strong></p>
           </div>
@@ -606,19 +580,12 @@
             </ul>
         
 </section>
-        </main>
-      </div>
-    </div>
-  </section>
+    </main>
+  </div>
 
-  <!-- Footer -->
   <footer class="site-footer">
-    <div class="column site-footer-inner">
-      <span class="rivet rivet-tl" aria-hidden="true"></span>
-      <span class="rivet rivet-tr" aria-hidden="true"></span>
-      <div class="footer-meta">
-        <span class="footer-title">Data &amp; ML Resources</span>
-      </div>
+    <div class="container site-footer-inner">
+      <span class="footer-title">Data &amp; ML Resources</span>
       <nav class="footer-links" aria-label="Footer navigation">
         <a href="#top">Back to top</a>
         <a href="guide.html">Interview Guide</a>
@@ -629,137 +596,8 @@
     </div>
   </footer>
 
-  <a href="#top" class="back-to-top press" id="back-to-top" data-glass-host data-glass-material="clear" aria-label="Back to top">↑ Top</a>
+  <a href="#top" class="back-to-top" id="back-to-top" aria-label="Back to top">↑ Top</a>
 
-  <script src="liquid-glass.js" defer></script>
-  <script>
-    (function () {
-      // External links open in a new tab
-      document.querySelectorAll('a').forEach(function (link) {
-        var href = link.getAttribute('href');
-        if (href && href.startsWith('http')) {
-          link.setAttribute('target', '_blank');
-          link.setAttribute('rel', 'noopener noreferrer');
-        }
-      });
-
-      var backToTop = document.getElementById('back-to-top');
-      window.addEventListener('scroll', function () {
-        if (backToTop) backToTop.classList.toggle('visible', window.scrollY > 300);
-      }, { passive: true });
-
-      // Filtering & live search
-      var searchInput = document.getElementById('resource-search');
-      var clearBtn = document.getElementById('search-clear');
-      var kbdHint = document.getElementById('search-kbd');
-      var statusEl = document.getElementById('filter-status');
-      var emptyState = document.getElementById('empty-state');
-      var segGroup = document.querySelector('[data-segmented]');
-      var filterButtons = Array.prototype.slice.call(document.querySelectorAll('[data-filter]'));
-      var sections = Array.prototype.slice.call(document.querySelectorAll('.resource-section'));
-      var activeFilter = 'all';
-
-      function applyFilters() {
-        var q = (searchInput ? searchInput.value : '').trim().toLowerCase();
-        if (clearBtn) clearBtn.classList.toggle('visible', q.length > 0);
-        if (kbdHint) kbdHint.style.display = q.length > 0 ? 'none' : '';
-
-        var visibleLinks = 0;
-        var visibleSections = 0;
-
-        sections.forEach(function (sec) {
-          var groupMatch = activeFilter === 'all' || sec.dataset.group === activeFilter;
-          if (!groupMatch) {
-            sec.classList.add('is-hidden');
-            return;
-          }
-
-          var sectionVisibleItems = 0;
-          var lists = sec.querySelectorAll('ol, ul');
-          lists.forEach(function (list) {
-            var listItems = Array.prototype.slice.call(list.children);
-            var listVisible = 0;
-            listItems.forEach(function (li) {
-              var text = li.textContent.toLowerCase();
-              var match = !q || text.indexOf(q) !== -1;
-              li.classList.toggle('is-hidden', !match);
-              if (match) {
-                listVisible += 1;
-                sectionVisibleItems += 1;
-                visibleLinks += (li.querySelectorAll('a').length || 1);
-              }
-            });
-            list.classList.toggle('is-hidden', listVisible === 0);
-            // Hide preceding heading if its list is empty
-            var prev = list.previousElementSibling;
-            if (prev && (prev.tagName === 'H3' || prev.tagName === 'H4')) {
-              prev.classList.toggle('is-hidden', listVisible === 0);
-            }
-          });
-
-          sec.classList.toggle('is-hidden', sectionVisibleItems === 0);
-          if (sectionVisibleItems > 0) visibleSections += 1;
-        });
-
-        if (statusEl) {
-          statusEl.textContent = String(visibleLinks);
-        }
-        if (emptyState) {
-          emptyState.classList.toggle('visible', visibleSections === 0);
-        }
-        if (window.LiquidGlass) window.LiquidGlass.invalidateAll();
-      }
-
-      filterButtons.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          activeFilter = btn.dataset.filter || 'all';
-          filterButtons.forEach(function (b) {
-            b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
-          });
-          if (segGroup) segGroup.dispatchEvent(new CustomEvent('segmented:update'));
-          applyFilters();
-        });
-      });
-
-      if (searchInput) {
-        searchInput.addEventListener('input', applyFilters);
-      }
-      if (clearBtn && searchInput) {
-        clearBtn.addEventListener('click', function () {
-          searchInput.value = '';
-          searchInput.focus();
-          applyFilters();
-        });
-      }
-
-      document.addEventListener('keydown', function (e) {
-        if ((e.key === '/' && document.activeElement !== searchInput && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k')) {
-          e.preventDefault();
-          if (searchInput) searchInput.focus();
-        } else if (e.key === 'Escape' && document.activeElement === searchInput) {
-          searchInput.value = '';
-          searchInput.blur();
-          applyFilters();
-        }
-      });
-
-      // Scroll-spy for sidebar
-      var spyLinks = Array.prototype.slice.call(document.querySelectorAll('[data-spy-link]'));
-      var headings = spyLinks.map(function (a) { return document.getElementById(a.dataset.spyLink); }).filter(Boolean);
-      if ('IntersectionObserver' in window && headings.length) {
-        var obs = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              var id = entry.target.id;
-              spyLinks.forEach(function (a) {
-                a.classList.toggle('active', a.dataset.spyLink === id);
-              });
-            }
-          });
-        }, { rootMargin: '-20% 0px -70% 0px' });
-        headings.forEach(function (h) { obs.observe(h); });
-      }
-    })();
-  </script>
+  <script src="app.js" defer></script>
 </body>
 </html>
